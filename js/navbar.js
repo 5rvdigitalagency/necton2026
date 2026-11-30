@@ -209,15 +209,18 @@
     });
   }
 
-  /* ── Sticky shadow on scroll ─────────────────────────────── */
-  var navbar = document.querySelector('.navbar');
-  if (navbar) {
-    var onScroll = function () {
-      navbar.classList.toggle('is-scrolled', window.scrollY > 24);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+/* ── Sticky shadow on scroll ── */
+var navbar = document.querySelector('.navbar');
+if (navbar) {
+  var sentinel = document.createElement('div');
+  sentinel.setAttribute('aria-hidden', 'true');
+  sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none;';
+  document.body.insertBefore(sentinel, document.body.firstChild);
+
+  new IntersectionObserver(function (entries) {
+    navbar.classList.toggle('is-scrolled', !entries[0].isIntersecting);
+  }).observe(sentinel);
+}
 
   /* ── Mega menu interactivity (hover intent + click + keys) ── */
   if (!window.__ncMegaBound) {

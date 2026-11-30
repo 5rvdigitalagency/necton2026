@@ -53,32 +53,49 @@
     ]
   }
   </script>
-  <script>
-    (function(w,d,s,l,i) {
-      w[l] = w[l] || [];
-      w[l].push({
-        'gtm.start': new Date().getTime(),
-        event: 'gtm.js'
-      });
+<script>
+  window.dataLayer = window.dataLayer || [];
 
-      var f = d.getElementsByTagName(s)[0];
-      var j = d.createElement(s);
-      var dl = l !== 'dataLayer' ? '&l=' + l : '';
+  function loadGTM() {
+    if (window.__gtmLoaded) return;
+    window.__gtmLoaded = true;
 
-      j.async = true;
-      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 
-      f.parentNode.insertBefore(j, f);
-    })(window,document,'script','dataLayer','GTM-PVKBZV7');
-  </script>
+    var j = document.createElement('script');
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PVKBZV7';
+    document.head.appendChild(j);
+  }
 
-  <link rel="stylesheet" href="/css/global.css">
+  // Load on first interaction...
+  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
+    window.addEventListener(evt, loadGTM, { once: true, passive: true });
+  });
+
+  // ...or after the page has loaded, as a fallback for visitors who don't interact
+  window.addEventListener('load', function () {
+    setTimeout(loadGTM, 3000);
+  });
+</script>
+
+<!-- Critical, blocking -->
+<link rel="stylesheet" href="/css/global.css">
+
+<!-- Non-critical, deferred -->
+<link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/css/animations.css"></noscript>
+
+<link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/css/accessibility.css"></noscript>
+
+  <!-- <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/animations.css">
-  <link rel="stylesheet" href="/css/accessibility.css">
+  <link rel="stylesheet" href="/css/accessibility.css"> -->
   <script src="/js/schema.js" defer></script>
     <link rel="preload"
   as="image"
-  href="/images/hero/hero-slide-1.png"
+  href="/images/hero/hero-slide-1.avif"
   fetchpriority="high"
 >
     <!-- Preload Google Sans Flex -->
@@ -135,7 +152,7 @@
   loop
   playsinline
   preload="metadata"
-  poster="/images/hero/hero-slide-1.png"
+  poster="/images/hero/hero-slide-1.avif"
   aria-hidden="true">
   <source src="/videos/hero-slide-1-cisco.mp4" type="video/mp4">
 </video>
