@@ -173,7 +173,7 @@
     },
        {
       slug: "post-22",
-      urlSlug: "network-cabling-installation-uk-business-guide",
+      urlSlug: "network-cabling-installation",
       title: "Networking Cable Installation: UK Business Guide",
       excerpt: "Learn how networking cable installation supports UK businesses with reliable connectivity, secure infrastructure, better performance and future scalability.",
       dateLabel: "19/08/2026",
