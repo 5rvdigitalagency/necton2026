@@ -85,7 +85,8 @@ ${previewBanner}
         <p class="blog-main__meta"><span>${escapeHtml(date)}</span>${revision.category ? `<span>Category: ${escapeHtml(revision.category)}</span>` : ''}</p>
         <h1>${escapeHtml(revision.title)}</h1>
         ${revision.article_html}
-      </article>
+        <div google-add-preferred-source-btn></div>
+  </article>
       <aside class="blog-side" aria-label="Sidebar">
         <div class="blog-side__card">
           <h3>Latest Blog</h3>
