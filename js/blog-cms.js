@@ -55,15 +55,6 @@
       image: "/images/pages/unique/Network-Validation-Everything.avif"
     },
     {
-      slug: "post-07",
-      urlSlug: "cloud-networking-efficiency",
-      title: "Leveraging Cloud Networking for Business Efficiency",
-      excerpt: "Cloud networking unlocks new levels of efficiency and agility. Explore how to leverage cloud-based networking to drive business performance.",
-      dateLabel: "02/07/2026",
-      category: "Cloud",
-      image: "/images/pages/unique/Leveraging-Cloud-Networking-for-Business-Efficiency.avif"
-    },
-    {
       slug: "post-09",
       urlSlug: "professional-it-services",
       title: "The Value of Professional IT Services",
