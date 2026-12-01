@@ -85,10 +85,10 @@ ${previewBanner}
         <p class="blog-main__meta"><span>${escapeHtml(date)}</span>${revision.category ? `<span>Category: ${escapeHtml(revision.category)}</span>` : ''}</p>
         <h1>${escapeHtml(revision.title)}</h1>
         ${revision.article_html}
-    // <div class="preferred-source-wrapper">
-    //   <div google-add-preferred-source-btn></div>
-    // </div> 
-    // <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+    <div class="preferred-source-wrapper">
+      <div google-add-preferred-source-btn></div>
+    </div> 
+    <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
  </article>
       <aside class="blog-side" aria-label="Sidebar">
         <div class="blog-side__card">
