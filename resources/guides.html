@@ -20,10 +20,17 @@
 
  
   <link rel="stylesheet" href="/css/global.css">
-  <script src="/js/schema.js" defer></script>
+      <!-- Critical, blocking -->
+    <!-- Non-critical, deferred -->
+    <link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link rel="stylesheet" href="/css/animations.css">
+    </noscript>
+    <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link rel="stylesheet" href="/css/accessibility.css">  </noscript><script src="/js/schema.js" defer></script>
 <script src="/js/redirects.js" defer></script>
-  <link rel="stylesheet" href="/css/animations.css">
-  <link rel="stylesheet" href="/css/accessibility.css">
+
   <style>
   /* Resources — new design language (page-local; global.css untouched) */
   .section { padding:0 var(--px); margin:100px auto; }
@@ -62,9 +69,9 @@
   <section class="section animate-fade-up" aria-labelledby="guides-h">
     <h2 class="section-title" id="guides-h" style="margin-bottom:40px;">Technical Guides</h2>
     <div class="card-grid stagger-children">
-      <div class="card"><picture><img class="card__img" src="/images/pages/unique/resources-guides-network-abstract.jpg" alt="Network Health Check Guide" loading="lazy"></picture><div class="card__body"><span class="card__tag">Assessment</span><h3 class="card__title">How to Conduct a Network Health Check</h3><p class="card__body-text">A step-by-step guide to assessing your network infrastructure and identifying improvement priorities.</p><a href="#" class="card__link">Read Guide &#8594;</a></div></div>
-      <div class="card"><picture><img class="card__img" src="/images/pages/unique/resources-guides-cyber-security.jpg" alt="Network Security Guide" loading="lazy"></picture><div class="card__body"><span class="card__tag">Security</span><h3 class="card__title">Network Security: A Practical Guide for SMEs</h3><p class="card__body-text">Practical guidance on implementing effective network security controls for small and medium businesses.</p><a href="#" class="card__link">Read Guide &#8594;</a></div></div>
-      <div class="card"><picture><img class="card__img" src="/images/pages/unique/resources-guides-managed-support.jpg" alt="Wireless LAN Guide" loading="lazy"></picture><div class="card__body"><span class="card__tag">Wireless</span><h3 class="card__title">Planning and Deploying a Managed Wireless LAN</h3><p class="card__body-text">Everything you need to know about planning, deploying, and managing a wireless LAN for your business.</p><a href="#" class="card__link">Read Guide &#8594;</a></div></div>
+      <div class="card"><picture><img class="card__img" src="/images/pages/unique/resources-guides-network-abstract.avif" alt="Network Health Check Guide" loading="lazy"></picture><div class="card__body"><span class="card__tag">Assessment</span><h3 class="card__title">How to Conduct a Network Health Check</h3><p class="card__body-text">A step-by-step guide to assessing your network infrastructure and identifying improvement priorities.</p><a href="#" class="card__link">Read Guide &#8594;</a></div></div>
+      <div class="card"><picture><img class="card__img" src="/images/pages/unique/resources-guides-cyber-security.avif" alt="Network Security Guide" loading="lazy"></picture><div class="card__body"><span class="card__tag">Security</span><h3 class="card__title">Network Security: A Practical Guide for SMEs</h3><p class="card__body-text">Practical guidance on implementing effective network security controls for small and medium businesses.</p><a href="#" class="card__link">Read Guide &#8594;</a></div></div>
+      <div class="card"><picture><img class="card__img" src="/images/pages/unique/resources-guides-managed-support.avif" alt="Wireless LAN Guide" loading="lazy"></picture><div class="card__body"><span class="card__tag">Wireless</span><h3 class="card__title">Planning and Deploying a Managed Wireless LAN</h3><p class="card__body-text">Everything you need to know about planning, deploying, and managing a wireless LAN for your business.</p><a href="#" class="card__link">Read Guide &#8594;</a></div></div>
     </div>
     <p style="text-align:center;margin-top:48px;font-family:'Google Sans Flex',sans-serif;font-size:16px;color:#585151;">More guides are published regularly.</p>
   </section>

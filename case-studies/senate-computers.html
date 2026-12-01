@@ -45,11 +45,29 @@
   <meta name="description" content="Senate Computers case study focused on secure multi-site networking, VPN integration, and unified connectivity between office locations.">
 
  
-  <link rel="stylesheet" href="/css/global.css">
   <script src="/js/schema.js" defer></script>
 <script src="/js/redirects.js" defer></script>
+<!-- Critical CSS -->
+<link rel="stylesheet" href="/css/global.css">
+
+<!-- Non-critical CSS: Load asynchronously -->
+<link rel="preload"
+      href="/css/animations.css"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+<noscript>
   <link rel="stylesheet" href="/css/animations.css">
+</noscript>
+
+<link rel="preload"
+      href="/css/accessibility.css"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+<noscript>
   <link rel="stylesheet" href="/css/accessibility.css">
+</noscript>
   <link rel="stylesheet" href="/css/case-study-detail.css">
 
 </head>

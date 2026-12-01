@@ -65,11 +65,18 @@
 
  
   <link rel="stylesheet" href="/css/global.css">
-  <script src="/js/schema.js" defer></script>
+      <!-- Critical, blocking -->
+    <!-- Non-critical, deferred -->
+    <link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link rel="stylesheet" href="/css/animations.css">
+    </noscript>
+    <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+      <link rel="stylesheet" href="/css/accessibility.css"> </noscript> <script src="/js/schema.js" defer></script>
 <script src="/js/redirects.js" defer></script>
-  <link rel="stylesheet" href="/css/animations.css">
   <link rel="stylesheet" href="/css/content-cta.css">
-  <link rel="stylesheet" href="/css/accessibility.css">
+
 
 </head>
 <body>
@@ -221,7 +228,41 @@
       </div>
     </div>
   </section>
+  <!-- ===== COMMON PROBLEMS SOLVED ===== -->
+  <section class="section-shell" aria-labelledby="probs-h">
+    <div class="ab-inner">
+      <div class="sd-head" style="text-align:left;margin-left:0;">
+        <h2 id="probs-h">Common Network Issues We Resolve with Managed Network Support</h2>
+        <p>Network Consultancy offers solutions to the common issues that affect nearly every growing business. From dropped client calls to sudden office internet outages, we find the exact technical breakdown and fix it immediately for you.</p>
+        <p>We regularly help with:</p>
+      </div>
+<div class="probs__masonry">
+  <div class="probs__row">
+    <div class="prob" style="flex-grow:832"><img src="/images/unique/Dropped-video-calls.avif" alt="A man is waving on a live video call with colleagues shown on a monitor at his desk"><div class="prob__overlay"></div><h3 class="prob__label">We regularly help with</h3></div>
+    <div class="prob" style="flex-grow:588"><img src="/images/unique/Wi-Fi-dead-zones.avif" alt="A person connects a yellow Ethernet cable to a Wi-Fi router on a desk, illustrating slow network performance"><div class="prob__overlay"></div><h3 class="prob__label">Slow network performance</h3></div>
+  </div>
 
+  <div class="probs__row">
+    <div class="prob" style="flex-grow:349"><img src="/images/pages/unique/Network-congestion-slowdowns.avif" alt="Two IT professionals are reviewing data across multiple monitors, addressing fluctuating connectivity issues in the office"><div class="prob__overlay"></div><h3 class="prob__label">Fluctuating connectivity issues</h3></div>
+    <div class="prob" style="flex-grow:469"><img src="/images/unique/Insecure-visitor-access.avif" alt="Person pressing a wall-mounted access panel button in an office corridor, illustrating Wi-Fi coverage problems"><div class="prob__overlay"></div><h3 class="prob__label">Wi-Fi coverage problems</h3></div>
+    <div class="prob" style="flex-grow:596"><img src="/images/unique/Disconnected-warehouse-scanners.avif" alt="A warehouse worker in a hi-vis vest scans inventory with a handheld device, illustrating firewall and security concerns"><div class="prob__overlay"></div><h3 class="prob__label">Firewall and security concerns</h3></div>
+  </div>
+
+  <div class="probs__row">
+    <div class="prob" style="flex-grow:580"><img src="/images/unique/Undetected-network-glitches.avif" alt="IT technician working on a laptop in a dimly lit server room surrounded by racks, addressing VPN connectivity issues"><div class="prob__overlay"></div><h3 class="prob__label">VPN connectivity issues</h3></div>
+    <div class="prob" style="flex-grow:835"><img src="/images/unique/Inconsistent-multi-site-security.avif" alt="Security personnel reviewing a world map on a laptop in a surveillance control room, addressing network device failures"><div class="prob__overlay"></div><h3 class="prob__label">Network device failures</h3></div>
+  </div>
+
+  <div class="probs__row">
+    <div class="prob" style="flex-grow:832"><img src="/images/unique/services-network-design-deployment-scroll-banner-2.jpg" alt="A technician working on a laptop between rows of server racks in a large data centre, illustrating bandwidth bottlenecks"><div class="prob__overlay"></div><h3 class="prob__label">Bandwidth bottlenecks</h3></div>
+    <div class="prob" style="flex-grow:588"><img src="/images/unique/services-network-design-deployment-service-3.jpg" alt="Colleagues celebrating with raised arms in an office, illustrating relief after resolving user access and permission issues"><div class="prob__overlay"></div><h3 class="prob__label">User access and permission issues</h3></div>
+  </div>
+</div>
+
+
+
+    </div>
+  </section>
   <!-- ===== WHO WE SERVE ===== -->
   <section class="section-shell section-shell--tint" aria-labelledby="wws-h">
     <div class="ab-inner">
