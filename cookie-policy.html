@@ -39,10 +39,19 @@
   <meta name="description" content="Network Consultancy cookie policy describing cookie categories, consent and controls.">
 
   <link rel="stylesheet" href="/css/global.css">
-  <script src="/js/schema.js" defer></script>
+      <!-- Critical, blocking -->
+    <!-- Non-critical, deferred -->
+    <link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link rel="stylesheet" href="/css/animations.css">
+    </noscript>
+    <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link rel="stylesheet" href="/css/accessibility.css"> 
+      </noscript>
+      <script src="/js/schema.js" defer></script>
 <script src="/js/redirects.js" defer></script>
-  <link rel="stylesheet" href="/css/animations.css">
-  <link rel="stylesheet" href="/css/accessibility.css">
+
   <style>
     .tos-hero-wrap { padding: 23px var(--px) 0; max-width: var(--section-w); margin: 0 auto; }
     .tos-hero { max-width: 1440px; margin: 0 auto; position: relative; border-radius: 10px; overflow: hidden; min-height: 330px; display: flex; align-items: flex-start; }
