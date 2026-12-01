@@ -39,10 +39,18 @@
   <meta name="description" content="Network Consultancy privacy policy — how we collect, use, and protect your personal data.">
 
   <link rel="stylesheet" href="/css/global.css">
-  <script src="/js/schema.js" defer></script>
+      <!-- Critical, blocking -->
+    <!-- Non-critical, deferred -->
+    <link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link rel="stylesheet" href="/css/animations.css">
+    </noscript>
+    <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link rel="stylesheet" href="/css/accessibility.css"></noscript>
+     <script src="/js/schema.js" defer></script>
 <script src="/js/redirects.js" defer></script>
-  <link rel="stylesheet" href="/css/animations.css">
-  <link rel="stylesheet" href="/css/accessibility.css">
+
   <style>
     /* Privacy Policy Page - Figma 689:44499 */
     .pp-hero-wrap { padding: 23px var(--px) 0; max-width: var(--section-w); margin: 0 auto; }
