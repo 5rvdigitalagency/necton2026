@@ -260,7 +260,9 @@
 } */
 
 /* ======== Benefits ======== */
-
+.sol-benefit-tile__label{
+      font-size: var(--home-type-heading-sm);
+}
 .sol-benefits__mosaic {
   width: 100%;
   margin-top: 48px;
@@ -307,11 +309,11 @@
 .sol-benefit-tile__content {
   position: absolute;
   z-index: 2;
-  left: 28px;
+  left: 15px;
   bottom: 30px;
-  right: 28px;
+  right: 15px;
   color: #fff;
-  padding: 18px 20px;
+  padding: 15px;
   border-radius: 12px;
   background: rgba(10, 12, 20, 0.45);
   -webkit-backdrop-filter: blur(2px);
@@ -320,7 +322,7 @@
 
 
 .sol-benefits .sol-benefit-tile__body {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.45;
   opacity: 0;
   max-height: 0;
@@ -350,7 +352,7 @@
   max-width: 80%;
 }
 .sol-benefits__mosaic {
-  grid-template-columns: 58% 42%;
+    grid-template-columns: 33.3% 33.3% 33.3%;
 }
 }
 @media (min-width: 1025px) {
@@ -376,7 +378,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 .sol-benefits__mosaic, .sol-benefits__mosaic--second{
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    
 }
 
 }
@@ -623,31 +627,19 @@
                   <p class="sol-benefit-tile__body">Our assessment identifies potential security risks and provides practical recommendations to help protect your systems, users and business data.</p>
                 </div>
               </a>
+                     <a class="sol-benefit-tile" href="/solutions/ai-ready-infrastructure-review">
+                  <picture>
+                    <source srcset="/images/pages/unique/solutions-ai-ready-infrastructure-professional.avif" type="image/avif">
+                    <img src="/images/pages/unique/solutions-ai-ready-infrastructure-professional.avif" alt="Digital circuit board graphic with an illuminated AI chip icon at its centre, set against a glowing teal background" loading="lazy">
+                  </picture>
+                  <div class="sol-benefit-tile__content">
+                    <h3 class="sol-benefit-tile__label">AI Readiness Infrastructure Review</h3>
+                    <p class="sol-benefit-tile__body">We assess whether your current network and IT infrastructure are prepared to support modern AI tools and future technology requirements, identifying any areas that may need improvement.</p>
+                  </div>
+                </a>
             </div>
 
-            <div class="sol-benefits__mosaic sol-benefits__mosaic--second animate-fade-up">
-              <a class="sol-benefit-tile" href="/solutions/microsoft-365-and-network-readiness">
-                <picture>
-                  <source srcset="/images/pages/unique/solutions-microsoft-365-network-servers.avif" type="image/avif">
-                  <img src="/images/pages/unique/solutions-microsoft-365-network-servers.avif" alt="Two colleagues smiling and reviewing something together, standing between open server racks with visible network cabling" loading="lazy">
-                </picture>
-                <div class="sol-benefit-tile__content">
-                  <h3 class="sol-benefit-tile__label">Microsoft 365 and Network Readiness</h3>
-                  <p class="sol-benefit-tile__body">We evaluate whether your network is ready to support Microsoft 365 services, helping ensure reliable access, collaboration and performance across your organisation.</p>
-                </div>
-              </a>
-
-              <a class="sol-benefit-tile" href="/solutions/ai-ready-infrastructure-review">
-                <picture>
-                  <source srcset="/images/pages/unique/solutions-ai-ready-infrastructure-professional.avif" type="image/avif">
-                  <img src="/images/pages/unique/solutions-ai-ready-infrastructure-professional.avif" alt="Digital circuit board graphic with an illuminated AI chip icon at its centre, set against a glowing teal background" loading="lazy">
-                </picture>
-                <div class="sol-benefit-tile__content">
-                  <h3 class="sol-benefit-tile__label">AI Readiness Infrastructure Review</h3>
-                  <p class="sol-benefit-tile__body">We assess whether your current network and IT infrastructure are prepared to support modern AI tools and future technology requirements, identifying any areas that may need improvement.</p>
-                </div>
-              </a>
-            </div>
+          
           </div>
         </section>
 
