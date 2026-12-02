@@ -28,9 +28,19 @@
         "lhr1"
       ],
       "includeFiles": "{*.html,services/*.html,solutions/*.html,industries/*.html,resources/*.html,case-studies/*.html}"
+    },
+    "api/sitemap.js": {
+      "regions": [
+        "lhr1"
+      ],
+      "includeFiles": "{*.html,services/*.html,solutions/*.html,industries/*.html,resources/*.html,case-studies/*.html}"
     }
   },
   "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
     {
       "source": "/resources/blogs/:slug",
       "destination": "/api/public/blog/:slug"
@@ -128,7 +138,7 @@
       "permanent": false
     },
     {
-      "source": "/blog/is-your-sme-network-holding-your-business-back-heres-what-a-consultant-can-fix",
+      "source": "/blog/is-your-sme-network-holding-your-it-infrastructure-back-heres-what-a-consultant-can-fix",
       "destination": "/resources/blogs/sme-network-consultancy",
       "permanent": false
     },
