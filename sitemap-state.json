@@ -1,38 +1,38 @@
 {
   "identify-network-security-weaknesses": {
-    "hash": "4f43167e4cf2b5032bcfab5f7d4e3cf001381145b970e87a8716f0cacc32ef72",
-    "lastmod": "2026-10-23T12:46:11.400Z"
+    "hash": "532a3e83be782627ad76febd6dff05a6cb185f1adc1880450d08806b976fca9a",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   },
   "firewall-configuration-mistakes": {
-    "hash": "a4f5b2339e2b57e16b4d94801ce45246df5359796192c607585d1256ecb951a6",
-    "lastmod": "2026-11-30T05:06:52.953Z"
+    "hash": "f0ddaa83768e8ca00d2de4bcf9a65ef3a5d17854488000908eec10deb13f7214",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   },
   "network-infrastructure-decisions-before-scaling": {
-    "hash": "eb6846c1c58520a41cbdfad05cb918c6dd0c33779f13a74a2b2a9329f47adea4",
-    "lastmod": "2026-12-02T09:12:43.573Z"
+    "hash": "4d9a7c2786fcbec3e0c69eabc63357a8c1ddf68271292f5fd3f45edaa41ddce9",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   },
   "identify-network-capacity-problems-before-downtime": {
-    "hash": "05454842e73645e6905fabb5a0eca352a995b2c653de89a8f82aed3a24e76bd7",
-    "lastmod": "2026-11-18T09:53:07.897Z"
+    "hash": "0f168ad6548854078dc0e237c3c93f65dd9e8028e82dcec2738db36b4755da33",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   },
   "business-network-slows-down-as-company-grows": {
-    "hash": "e4b9c67ea4443031b83eba4d293655c49bb64ff19396df849d564506c4350225",
-    "lastmod": "2026-10-30T08:14:07.037Z"
+    "hash": "7e8c513a860f3e382f3c24a6c1f96a525d5464d2d75fa8dd186267ef6ac22d2b",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   },
   "it-support-companies-birmingham-break-fix-managed-it": {
-    "hash": "654cfefdc984ea2b47c5e2d20a9ac1d6868e7820dcefef78bd8141e87b7ea84b",
-    "lastmod": "2026-11-12T11:39:33.241Z"
+    "hash": "85a4455e3c65674f232667d3b9b47d94b9d6eb02c127991098a54eb0ab7f60a7",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   },
   "network-cabling-installation": {
-    "hash": "e4dacee6a5d789d002a94bd8c12f6042c09c53394b31e5ccb80305f9652250d9",
-    "lastmod": "2026-10-23T06:46:17.428Z"
+    "hash": "685074a3a90a0f3ac48bbb45d75616f2a551c65f878e7a032508cfb298faefd9",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   },
   "network-design-deployment-services": {
-    "hash": "9c79bb81dd4aeb9933b29e2aaaf6d6192100ca5e664da76172391233373ec13d",
-    "lastmod": "2026-11-18T12:42:18.929Z"
+    "hash": "1204ce16cf6f5e8e09e0615c78526e6aff621107c2025d05ab28e6fc29e9c571",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   },
   "remote-team-connectivity-problems": {
-    "hash": "c080883b0af5efda8ce1c8f1920d9f373eee27eed464212c583e5a02e40405e9",
-    "lastmod": "2026-10-27T09:33:13.366Z"
+    "hash": "ac70d0be535035684d1f4e3f9bf4c42ef6db8f6a4d53e1039e2e0346b5a92878",
+    "lastmod": "2026-12-02T12:47:34.753Z"
   }
 }
