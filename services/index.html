@@ -171,8 +171,6 @@
   <title>Managed IT &amp; Network Services for UK Businesses</title>
   <meta name="description" content="Explore professional network consultancy, IT support, cybersecurity, and infrastructure services tailored to business needs.">
   <link rel="canonical" href="https://network-consultancy.com/services">
-
- 
   <link rel="stylesheet" href="/css/global.css">
       <!-- Critical, blocking -->
     <!-- Non-critical, deferred -->
@@ -181,13 +179,10 @@
       <link rel="stylesheet" href="/css/animations.css">
     </noscript>
     <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-      <link rel="stylesheet" href="/css/accessibility.css">  
+    <noscript><link rel="stylesheet" href="/css/accessibility.css"></noscript>
       <script src="/js/schema.js" defer></script>
 <script src="/js/redirects.js" defer></script>
-
 <style>
-
   /* ── Figma-style Testimonials ───────────────────────────────── */
   .figma-testimonial { padding:80px var(--px); background:linear-gradient(91deg,rgba(241,244,249,.5) 0%,rgba(173,217,243,.5) 15%,rgba(160,182,229,.5) 33%,rgba(8,173,252,.2) 49%,rgba(160,182,229,.5) 68%,rgba(173,217,243,.5) 83%,rgba(245,248,253,.5) 100%); }
   .figma-testimonial__inner { max-width:1440px; margin:0 auto; display:flex; align-items:center; gap:80px; }
@@ -684,19 +679,6 @@
   </div>
 </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
   <!-- ======== CTA BAND ======== -->
   <section class="svc-cta-band mt-lg-100" aria-label="Network support CTA">
     <div class="svc-cta-band__tags" aria-hidden="true">
@@ -741,14 +723,12 @@
       <div data-cms="faq"></div>
   </div>
 
-
-  <script src="/js/form-source-tracking.js"></script>
-  <script src="/js/contact.js"></script>
+  <script src="/js/form-source-tracking.js" defer></script>
+  <script src="/js/contact.js" defer></script>
   </main>
-
   <div id="site-footer"></div>
-  <script src="/js/cms.js"></script>
-  <script src="/js/footer.js"></script>
+  <script src="/js/cms.js" defer></script>
+  <script src="/js/footer.js" defer></script>
 
   <script>
   /* Services We Offer — bordered tab overview (matches solutions family component) */
@@ -837,7 +817,62 @@
   <script src="/js/global.js" defer></script>
   <script src="/js/accessibility.js" defer></script>
 
-  <script src="/js/search-index.js" defer></script>
-  <script src="/js/search.js" defer></script>
+  <script>
+  (function () {
+    // Adjust this list to match your real search box / search button
+    var SEARCH_SELECTOR = [
+      'input[type="search"]',
+      'input[name="q"]',
+      '[data-search-toggle]',
+      '[aria-label*="Search" i]',
+      '.search-toggle',
+      '.nav-search',
+      '.site-search'
+    ].join(',');
+
+    var state = 'idle'; // idle -> loading -> done
+    var lastTarget = null;
+
+    function loadScript(src) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.body.appendChild(s);
+      });
+    }
+
+    function loadSearch() {
+      if (state !== 'idle') return;
+      state = 'loading';
+      // The index must load first, then the search logic
+      loadScript('/js/search-index.js')
+        .then(function () { return loadScript('/js/search.js'); })
+        .then(function () {
+          state = 'done';
+          // Replay the interaction that triggered the load, since
+          // search.js was not ready for the first click
+          if (lastTarget && document.body.contains(lastTarget)) {
+            lastTarget.focus();
+            lastTarget.click();
+          }
+        })
+        .catch(function () { state = 'idle'; }); // allow a retry
+    }
+
+    function onInteract(e) {
+      var el = e.target.closest && e.target.closest(SEARCH_SELECTOR);
+      if (!el) return;
+      lastTarget = el;
+      loadSearch();
+    }
+
+    // Event delegation, because navbar.js injects the navbar after page load
+    ['pointerenter', 'focusin', 'touchstart', 'click'].forEach(function (type) {
+      document.addEventListener(type, onInteract, { capture: true, passive: true });
+    });
+  })();
+</script>
 </body>
 </html>
