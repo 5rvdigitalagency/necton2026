@@ -1,24 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Managed IT &amp; Network Services for UK Businesses</title>
+  <meta name="description" content="Explore professional network consultancy, IT support, cybersecurity, and infrastructure services tailored to business needs.">
+  <link rel="canonical" href="https://network-consultancy.com/services">
+  <meta name="google-site-verification" content="UMvzdXxOFVqZL5BV0Z31FdlaoXjKmD450rZ5TB-qWXI" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/misc/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/misc/favicon-180.png">
+  <link rel="preload" href="/fonts/Google-Sans-Flex-400.ttf" as="font" type="font/ttf" crossorigin>
+
+  <!-- Critical, blocking -->
+  <link rel="stylesheet" href="/css/global.css">
+
+  <!-- Non-critical, deferred -->
+  <link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/animations.css"></noscript>
+  <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/accessibility.css"></noscript>
+
+  <script src="/js/schema.js" defer></script>
+  <script src="/js/redirects.js" defer></script>
+
   <script type="application/ld+json">
 [
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://network-consultancy.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Services",
-        "item": "https://network-consultancy.com/services"
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://network-consultancy.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://network-consultancy.com/services" }
     ]
   },
   {
@@ -28,183 +40,48 @@
     "url": "https://network-consultancy.com/services",
     "name": "Network Consultancy Services",
     "description": "Explore network consultancy, support, security, design, deployment, managed services, remote working, installations, wireless LAN and business continuity solutions from Network Consultancy.",
-    "isPartOf": {
-      "@id": "https://network-consultancy.com/#website"
-    },
-    "about": {
-      "@id": "https://network-consultancy.com/#organization"
-    },
+    "isPartOf": { "@id": "https://network-consultancy.com/#website" },
+    "about": { "@id": "https://network-consultancy.com/#organization" },
     "mainEntity": {
       "@type": "ItemList",
       "@id": "https://network-consultancy.com/services#service-list",
       "name": "Network Consultancy Services",
       "numberOfItems": 9,
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/network-consultancy#service",
-            "name": "Network Consultancy",
-            "url": "https://network-consultancy.com/services/network-consultancy",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/network-support#service",
-            "name": "Network Support",
-            "url": "https://network-consultancy.com/services/network-support",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/firewall-and-network-security#service",
-            "name": "Firewall and Network Security",
-            "url": "https://network-consultancy.com/services/firewall-and-network-security",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/network-design-and-deployment#service",
-            "name": "Network Design and Deployment",
-            "url": "https://network-consultancy.com/services/network-design-and-deployment",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/managed-network-support#service",
-            "name": "Managed Network Support",
-            "url": "https://network-consultancy.com/services/managed-network-support",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/remote-working-solutions#service",
-            "name": "Remote Working Solutions",
-            "url": "https://network-consultancy.com/services/remote-working-solutions",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/network-installations#service",
-            "name": "Network Installations",
-            "url": "https://network-consultancy.com/services/network-installations",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/managed-wireless-lan#service",
-            "name": "Managed Wireless LAN",
-            "url": "https://network-consultancy.com/services/managed-wireless-lan",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "item": {
-            "@type": "Service",
-            "@id": "https://network-consultancy.com/services/business-continuity-and-network-resilience#service",
-            "name": "Business Continuity and Network Resilience",
-            "url": "https://network-consultancy.com/services/business-continuity-and-network-resilience",
-            "provider": {
-              "@id": "https://network-consultancy.com/#organization"
-            }
-          }
-        }
+        { "@type": "ListItem", "position": 1, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/network-consultancy#service", "name": "Network Consultancy", "url": "https://network-consultancy.com/services/network-consultancy", "provider": { "@id": "https://network-consultancy.com/#organization" } } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/network-support#service", "name": "Network Support", "url": "https://network-consultancy.com/services/network-support", "provider": { "@id": "https://network-consultancy.com/#organization" } } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/firewall-and-network-security#service", "name": "Firewall and Network Security", "url": "https://network-consultancy.com/services/firewall-and-network-security", "provider": { "@id": "https://network-consultancy.com/#organization" } } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/network-design-and-deployment#service", "name": "Network Design and Deployment", "url": "https://network-consultancy.com/services/network-design-and-deployment", "provider": { "@id": "https://network-consultancy.com/#organization" } } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/managed-network-support#service", "name": "Managed Network Support", "url": "https://network-consultancy.com/services/managed-network-support", "provider": { "@id": "https://network-consultancy.com/#organization" } } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/remote-working-solutions#service", "name": "Remote Working Solutions", "url": "https://network-consultancy.com/services/remote-working-solutions", "provider": { "@id": "https://network-consultancy.com/#organization" } } },
+        { "@type": "ListItem", "position": 7, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/network-installations#service", "name": "Network Installations", "url": "https://network-consultancy.com/services/network-installations", "provider": { "@id": "https://network-consultancy.com/#organization" } } },
+        { "@type": "ListItem", "position": 8, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/managed-wireless-lan#service", "name": "Managed Wireless LAN", "url": "https://network-consultancy.com/services/managed-wireless-lan", "provider": { "@id": "https://network-consultancy.com/#organization" } } },
+        { "@type": "ListItem", "position": 9, "item": { "@type": "Service", "@id": "https://network-consultancy.com/services/business-continuity-and-network-resilience#service", "name": "Business Continuity and Network Resilience", "url": "https://network-consultancy.com/services/business-continuity-and-network-resilience", "provider": { "@id": "https://network-consultancy.com/#organization" } } }
       ]
     }
   }
 ]
-</script>
- <meta name="google-site-verification" content="UMvzdXxOFVqZL5BV0Z31FdlaoXjKmD450rZ5TB-qWXI" />
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVKBZV7');</script>
-<meta charset="UTF-8">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/misc/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/misc/favicon-180.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Managed IT &amp; Network Services for UK Businesses</title>
-  <meta name="description" content="Explore professional network consultancy, IT support, cybersecurity, and infrastructure services tailored to business needs.">
-  <link rel="canonical" href="https://network-consultancy.com/services">
-  <link rel="stylesheet" href="/css/global.css">
-      <!-- Critical, blocking -->
-    <!-- Non-critical, deferred -->
-    <link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-      <link rel="stylesheet" href="/css/animations.css">
-    </noscript>
-    <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/accessibility.css"></noscript>
-      <script src="/js/schema.js" defer></script>
-<script src="/js/redirects.js" defer></script>
-<style>
-  /* ── Figma-style Testimonials ───────────────────────────────── */
-  .figma-testimonial { padding:80px var(--px); background:linear-gradient(91deg,rgba(241,244,249,.5) 0%,rgba(173,217,243,.5) 15%,rgba(160,182,229,.5) 33%,rgba(8,173,252,.2) 49%,rgba(160,182,229,.5) 68%,rgba(173,217,243,.5) 83%,rgba(245,248,253,.5) 100%); }
-  .figma-testimonial__inner { max-width:1440px; margin:0 auto; display:flex; align-items:center; gap:80px; }
-  .figma-testimonial__left { flex-shrink:0; width:300px; display:flex; flex-direction:column; gap:40px; }
-  .figma-testimonial__heading { font-family:'Google Sans Flex',sans-serif; font-size:60px; font-weight:700; color:var(--navy); line-height:1.1; }
-  .figma-testimonial__nav { display:flex; flex-direction:column; gap:20px; align-items:flex-end; }
-  .figma-testimonial__arrows { display:flex; gap:16px; }
-  .figma-testimonial__arrow { width:64px; height:64px; border-radius:10px; border:1.5px solid var(--gray-mid); background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; transition:background .2s,color .2s; }
-  .figma-testimonial__arrow:hover { background:var(--navy); color:#fff; }
-  .figma-testimonial__bar-wrap { height:16px; background:var(--gray-mid); border-radius:10px; width:100%; }
-  .figma-testimonial__bar { height:16px; background:var(--sub); border-radius:10px; width:40%; }
-  .figma-testimonial__card { flex:1; background:#fff; border:0.2px solid var(--dark); border-radius:20px; box-shadow:0 4px 2px rgba(0,0,0,.1); padding:60px 56px 56px; }
-  .figma-testimonial__stars { font-size:26px; color:#f5c518; letter-spacing:4px; margin-bottom:48px; }
-  .figma-testimonial__quote { font-family:'Google Sans Flex',sans-serif; font-size:22px; font-weight:300; color:#000; line-height:1.6; margin-bottom:40px; }
-  .figma-testimonial__author-row { display:flex; align-items:flex-end; gap:24px; }
-  .figma-testimonial__avatar { width:72px; height:72px; border-radius:50%; background:var(--gray-mid); flex-shrink:0; }
-  .figma-testimonial__role { font-family:'Google Sans Flex',sans-serif; font-size:17px; font-weight:500; color:var(--sub); margin-bottom:8px; }
-  .figma-testimonial__company { font-family:'Google Sans Flex',sans-serif; font-size:15px; color:var(--sub); }
-  @media(max-width:1200px){ .figma-testimonial__inner{flex-direction:column;} .figma-testimonial__left{width:100%;} .figma-testimonial__heading{font-size:48px;} }
-  @media(max-width:768px){ .figma-testimonial__quote{font-size:19px;} .figma-testimonial__heading{font-size:36px;} }
-
-  </style>
+  </script>
+  <!-- Google Tag Manager: loads on first interaction, or 3s after page load -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  (function () {
+    var done = false;
+    function loadGTM() {
+      if (done) return;
+      done = true;
+      var j = document.createElement('script');
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PVKBZV7';
+      document.head.appendChild(j);
+    }
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
+      window.addEventListener(e, loadGTM, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(loadGTM, 3000); });
+  })();
+  </script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVKBZV7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -212,7 +89,7 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 
   <div id="site-navbar"></div>
- <script src="/js/navbar.js" defer></script>
+  <script src="/js/navbar.js" defer></script>
   <main id="main">
 
   <!-- ======== HERO ======== -->
@@ -227,8 +104,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ======== SERVICES WE OFFER (bordered tab overview) ======== -->
 
 <!-- ======== SERVICES WE OFFER (bordered tab overview) ======== -->
 <section class="svl-overview section-shell animate-fade-up" aria-labelledby="svc-listing-h">
@@ -374,7 +249,8 @@
             alt="Rows of server racks with organised colour-coded cabling visible in a blue-toned data centre setting"
             width="1440"
             height="600"
-            loading="lazy">
+            loading="lazy"
+            decoding="async">
         </picture>
 
         <div class="svl-overview__panel" role="tabpanel">
@@ -398,17 +274,14 @@
   </div>
 </section>
 
-
 <script>
 /* ===== Services We Offer — Dynamic Tabs ===== */
-
 (function svlOverviewTabs() {
   'use strict';
 
   var tabs = Array.prototype.slice.call(
     document.querySelectorAll('.svl-overview__list-item')
   );
-
   var panel = document.getElementById('svl-overview-title');
 
   if (!tabs.length || !panel) return;
@@ -418,8 +291,17 @@
   var img = document.getElementById('svl-feature-img');
   var source = document.getElementById('svl-feature-source');
   var featurePanel = document.querySelector('.svl-overview__panel');
+  var mobileMq = window.matchMedia('(max-width: 768px)');
 
   tabs.forEach(function (tab) {
+
+    tab.setAttribute('tabindex', '0');
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        tab.click();
+      }
+    });
 
     tab.addEventListener('click', function () {
 
@@ -437,17 +319,15 @@
       tab.classList.add('svl-overview__list-item--active');
       tab.setAttribute('aria-selected', 'true');
 
-      // Scroll selected tab into view
-      tab.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest'
-      });
+      // Scroll selected tab into view (mobile only, avoids forced layout on desktop)
+      if (mobileMq.matches) {
+        tab.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
 
       // Fade out content
       if (featurePanel) {
         featurePanel.classList.add('is-switching');
       }
-
       if (img) {
         img.style.opacity = '0';
       }
@@ -460,20 +340,17 @@
         var buttonText = tab.getAttribute('data-button');
         var buttonUrl = tab.getAttribute('data-href');
 
-        // Update heading and description
         panel.textContent = tab.getAttribute('data-title');
 
         if (copy) {
           copy.textContent = tab.getAttribute('data-copy');
         }
 
-        // Update dynamic button text and destination
         if (cta) {
           cta.href = buttonUrl || '#';
           cta.textContent = buttonText || 'Get To Know More';
         }
 
-        // Update feature image
         if (source && webpUrl) {
           source.srcset = webpUrl;
         }
@@ -484,7 +361,6 @@
           img.style.opacity = '1';
         }
 
-        // Restore panel
         if (featurePanel) {
           featurePanel.classList.remove('is-switching');
         }
@@ -499,19 +375,15 @@
 
 
 /* ===== Services We Offer — Mobile Accordion ===== */
-
 (function svlMobile() {
 
   var inner = document.querySelector('.svl-overview__inner');
-
   if (!inner) return;
 
   var list = inner.querySelector('.svl-overview__list');
-
   var items = Array.prototype.slice.call(
     inner.querySelectorAll('.svl-overview__list-item')
   );
-
   var feature = inner.querySelector('.svl-overview__feature');
   var panel = inner.querySelector('.svl-overview__panel');
 
@@ -519,25 +391,19 @@
 
   // Add carets
   items.forEach(function (item) {
-
     var caret = document.createElement('span');
-
     caret.className = 'svl-overview__caret';
     caret.setAttribute('aria-hidden', 'true');
     caret.textContent = '\u2304';
-
     item.appendChild(caret);
-
   });
 
   // Add progress bar
   var bar = document.createElement('div');
-
   bar.className = 'svl-overview__bar';
   bar.setAttribute('aria-hidden', 'true');
 
   var fill = document.createElement('span');
-
   bar.appendChild(fill);
   panel.appendChild(bar);
 
@@ -548,48 +414,36 @@
     var activeIndex = 0;
 
     items.forEach(function (item, index) {
-
       if (item.classList.contains('svl-overview__list-item--active')) {
         activeIndex = index;
       }
-
     });
 
     // Update caret icons
     items.forEach(function (item, index) {
-
       var caret = item.querySelector('.svl-overview__caret');
-
       if (caret) {
         caret.textContent = index === activeIndex ? '^' : '\u2304';
       }
-
     });
 
     // Update progress
-    fill.style.width =
-      (((activeIndex + 1) / items.length) * 100) + '%';
+    fill.style.width = (((activeIndex + 1) / items.length) * 100) + '%';
 
     // Move feature panel on mobile
     if (mq.matches) {
-
       items[activeIndex].insertAdjacentElement('afterend', feature);
-
     } else if (feature.parentElement === list) {
-
       inner.appendChild(feature);
-
     }
 
   }
 
   // Sync after tab selection
   items.forEach(function (item) {
-
     item.addEventListener('click', function () {
       window.setTimeout(sync, 0);
     });
-
   });
 
   // Sync on screen resize
@@ -599,13 +453,11 @@
     mq.addListener(sync);
   }
 
-  sync();
+  // Initial sync after first paint so it doesn't block rendering
+  window.requestAnimationFrame(sync);
 
 })();
 </script>
-
-
-  <!-- ======== TESTIMONIALS ======== -->
 
 <!-- ===== TESTIMONIALS ===== -->
 <section class="section-shell mb-lg-100" aria-labelledby="tst-h">
@@ -622,56 +474,56 @@
           </button>
         </div>
       </div>
-   <div class="nd-trusted__viewport">
-  <div class="nd-trusted__track">
+      <div class="nd-trusted__viewport">
+        <div class="nd-trusted__track">
 
-    <article class="nd-t-card">
-      <p class="nd-t-card__quote">
-        Network Consultancy have some really great engineers, and with their proactive approach, we are able to relax knowing our Network and security are in good hands. I would not hesitate to recommend Anup and his team.
-      </p>
-      <div class="nd-t-card__person">
-        <p class="nd-t-card__name">James Wilson</p>
+          <article class="nd-t-card">
+            <p class="nd-t-card__quote">
+              Network Consultancy have some really great engineers, and with their proactive approach, we are able to relax knowing our Network and security are in good hands. I would not hesitate to recommend Anup and his team.
+            </p>
+            <div class="nd-t-card__person">
+              <p class="nd-t-card__name">James Wilson</p>
+            </div>
+          </article>
+
+          <article class="nd-t-card">
+            <p class="nd-t-card__quote">
+              After our in-house network admin decided to leave, we approached Network Consultancy to take over the support and management of our complex network. I was initially apprehensive as to how it would work out. Network Consultancy have far exceeded my expectations. They are quick to respond, very knowledgeable, happy to provide out-of-hours assistance and have made some very useful recommendations. They have massively reduced our annual budget. We didn't need to recruit the in-house person we thought we needed. Network Consultancy are always there and is now part of our team.
+            </p>
+            <div class="nd-t-card__person">
+              <p class="nd-t-card__name">Oliver Bennett</p>
+            </div>
+          </article>
+
+          <article class="nd-t-card">
+            <p class="nd-t-card__quote">
+              We have been working with Network Consultancy for a number of years now. A very professional service. I cannot recommend them highly enough!
+            </p>
+            <div class="nd-t-card__person">
+              <p class="nd-t-card__name">Daniel Harris</p>
+            </div>
+          </article>
+
+          <article class="nd-t-card">
+            <p class="nd-t-card__quote">
+              I have used Net Con for project work over a number of years now, and each time they are professional and will bend over backwards to help resolve any issues. They add great value to my business and helped us grow. I hope to continue working with them for many years to come.
+            </p>
+            <div class="nd-t-card__person">
+              <p class="nd-t-card__name">Matthew Lewis</p>
+            </div>
+          </article>
+
+          <article class="nd-t-card">
+            <p class="nd-t-card__quote">
+              Our VPN connections to our worldwide offices are crucial to everyday operations. Network Consultancy not only helped us deploy this complex network, but they also provided the ongoing management. They've always been very fast to respond to any issues, and when we require some changes, they will suggest the best track forward. Always leave me impressed.
+            </p>
+            <div class="nd-t-card__person">
+              <p class="nd-t-card__name">Thomas Walker</p>
+            </div>
+          </article>
+
+        </div>
       </div>
-    </article>
-
-    <article class="nd-t-card">
-      <p class="nd-t-card__quote">
-        After our in-house network admin decided to leave, we approached Network Consultancy to take over the support and management of our complex network. I was initially apprehensive as to how it would work out. Network Consultancy have far exceeded my expectations. They are quick to respond, very knowledgeable, happy to provide out-of-hours assistance and have made some very useful recommendations. They have massively reduced our annual budget. We didn't need to recruit the in-house person we thought we needed. Network Consultancy are always there and is now part of our team.
-      </p>
-      <div class="nd-t-card__person">
-        <p class="nd-t-card__name">Oliver Bennett</p>
-      </div>
-    </article>
-
-    <article class="nd-t-card">
-      <p class="nd-t-card__quote">
-        We have been working with Network Consultancy for a number of years now. A very professional service. I cannot recommend them highly enough!
-      </p>
-      <div class="nd-t-card__person">
-        <p class="nd-t-card__name">Daniel Harris</p>
-      </div>
-    </article>
-
-    <article class="nd-t-card">
-      <p class="nd-t-card__quote">
-        I have used Net Con for project work over a number of years now, and each time they are professional and will bend over backwards to help resolve any issues. They add great value to my business and helped us grow. I hope to continue working with them for many years to come.
-      </p>
-      <div class="nd-t-card__person">
-        <p class="nd-t-card__name">Matthew Lewis</p>
-      </div>
-    </article>
-
-    <article class="nd-t-card">
-      <p class="nd-t-card__quote">
-        Our VPN connections to our worldwide offices are crucial to everyday operations. Network Consultancy not only helped us deploy this complex network, but they also provided the ongoing management. They've always been very fast to respond to any issues, and when we require some changes, they will suggest the best track forward. Always leave me impressed.
-      </p>
-      <div class="nd-t-card__person">
-        <p class="nd-t-card__name">Thomas Walker</p>
-      </div>
-    </article>
-
-  </div>
-</div>
       <div class="nd-trusted__dots" aria-hidden="true">
         <span class="nd-trusted__dot nd-trusted__dot--active"></span>
       </div>
@@ -684,26 +536,22 @@
     <div class="svc-cta-band__tags" aria-hidden="true">
       <div class="svc-cta-band__track svc-cta-band__track--left">
         <div class="svc-cta-band__row">
-            <span>Network Consultancy</span><span>Network Support</span><span>Managed Network Support</span><span>Managed Wireless LAN</span><span>Network Installations</span>
-        </div>
-        <div class="svc-cta-band__row">
-            <span>Network Design &amp; Deployment</span><span>Firewall &amp; Network Security</span><span>Remote Access &amp; VPN</span><span>Business Continuity</span>
-        </div>
-      </div>
-
-      <div class="svc-cta-band__track svc-cta-band__track--right">
-        <div class="svc-cta-band__row">
-                <span>Network Consultancy</span><span>Network Support</span><span>Managed Network Support</span><span>Managed Wireless LAN</span><span>Network Installations</span>
+          <span>Network Consultancy</span><span>Network Support</span><span>Managed Network Support</span><span>Managed Wireless LAN</span><span>Network Installations</span>
         </div>
         <div class="svc-cta-band__row">
           <span>Network Design &amp; Deployment</span><span>Firewall &amp; Network Security</span><span>Remote Access &amp; VPN</span><span>Business Continuity</span>
         </div>
       </div>
 
+      <div class="svc-cta-band__track svc-cta-band__track--right">
+        <div class="svc-cta-band__row">
+          <span>Network Consultancy</span><span>Network Support</span><span>Managed Network Support</span><span>Managed Wireless LAN</span><span>Network Installations</span>
+        </div>
+        <div class="svc-cta-band__row">
+          <span>Network Design &amp; Deployment</span><span>Firewall &amp; Network Security</span><span>Remote Access &amp; VPN</span><span>Business Continuity</span>
+        </div>
+      </div>
     </div>
-
-
-
 
     <div class="svc-cta-band__card">
       <p class="svc-cta-band__text">Get quick, dependable network support services designed to keep your company safe, connected, and running efficiently.</p>
@@ -720,7 +568,7 @@
   ];
   </script>
   <div class="mb-lg-100">
-      <div data-cms="faq"></div>
+    <div data-cms="faq"></div>
   </div>
 
   <script src="/js/form-source-tracking.js" defer></script>
@@ -730,89 +578,6 @@
   <script src="/js/cms.js" defer></script>
   <script src="/js/footer.js" defer></script>
 
-  <script>
-  /* Services We Offer — bordered tab overview (matches solutions family component) */
-  (function svlOverviewTabs() {
-    'use strict';
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.svl-overview__list-item'));
-    var panel = document.querySelector('.svl-overview__panel');
-    if (tabs.length === 0 || panel === null) return;
-    var title = document.getElementById('svl-overview-title');
-    var copy = document.getElementById('svl-overview-copy');
-    var cta = document.getElementById('svl-overview-cta');
-    var img = document.getElementById('svl-feature-img');
-    var source = document.getElementById('svl-feature-source');
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        if (tab.classList.contains('svl-overview__list-item--active')) return;
-        tabs.forEach(function (t) {
-          t.classList.remove('svl-overview__list-item--active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('svl-overview__list-item--active');
-        tab.setAttribute('aria-selected', 'true');
-        panel.classList.add('is-switching');
-        if (img) img.style.opacity = '0';
-        setTimeout(function () {
-          title.textContent = tab.getAttribute('data-title');
-          copy.textContent = tab.getAttribute('data-copy');
-          if (cta) cta.href = tab.getAttribute('data-href');
-          if (source) source.srcset = tab.getAttribute('data-webp');
-          if (img) {
-            img.src = tab.getAttribute('data-img');
-            img.alt = tab.getAttribute('data-alt');
-            img.style.opacity = '1';
-          }
-          panel.classList.remove('is-switching');
-        }, 250);
-      });
-    });
-  })();
-
-  /* Services We Offer — mobile accordion (feature panel follows active item, caret, progress) */
-  (function svlMobile() {
-    var inner = document.querySelector('.svl-overview__inner');
-    if (!inner) return;
-    var list = inner.querySelector('.svl-overview__list');
-    var items = Array.prototype.slice.call(inner.querySelectorAll('.svl-overview__list-item'));
-    var feature = inner.querySelector('.svl-overview__feature');
-    var panel = inner.querySelector('.svl-overview__panel');
-    if (!list || !items.length || !feature || !panel) return;
-    items.forEach(function (t) {
-      var c = document.createElement('span');
-      c.className = 'svl-overview__caret';
-      c.setAttribute('aria-hidden', 'true');
-      c.textContent = '\u2304';
-      t.appendChild(c);
-    });
-    var bar = document.createElement('div');
-    bar.className = 'svl-overview__bar';
-    bar.setAttribute('aria-hidden', 'true');
-    var fill = document.createElement('span');
-    bar.appendChild(fill);
-    panel.appendChild(bar);
-    var mq = window.matchMedia('(max-width: 768px)');
-    function sync() {
-      var i = 0;
-      items.forEach(function (t, j) { if (t.classList.contains('svl-overview__list-item--active')) i = j; });
-      items.forEach(function (t, j) {
-        var c = t.querySelector('.svl-overview__caret');
-        if (c) c.textContent = j === i ? '^' : '\u2304';
-      });
-      fill.style.width = (((i + 1) / items.length) * 100) + '%';
-      if (mq.matches) {
-        items[i].insertAdjacentElement('afterend', feature);
-      } else if (feature.parentElement === list) {
-        inner.appendChild(feature);
-      }
-    }
-    items.forEach(function (t) {
-      t.addEventListener('click', function () { window.setTimeout(sync, 0); });
-    });
-    if (mq.addEventListener) { mq.addEventListener('change', sync); } else { mq.addListener(sync); }
-    sync();
-  })();
-  </script>
   <script src="/js/animations.js" defer></script>
   <script src="/js/global.js" defer></script>
   <script src="/js/accessibility.js" defer></script>
@@ -873,6 +638,6 @@
       document.addEventListener(type, onInteract, { capture: true, passive: true });
     });
   })();
-</script>
+  </script>
 </body>
 </html>
