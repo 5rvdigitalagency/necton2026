@@ -89,7 +89,6 @@ ${previewBanner}
       <div google-add-preferred-source-btn></div>
     </div> 
     <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
-ccccccccc
  </article>
       <aside class="blog-side" aria-label="Sidebar">
         <div class="blog-side__card">
