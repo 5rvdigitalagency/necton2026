@@ -62,26 +62,31 @@
   }
 ]
   </script>
-  <!-- Google Tag Manager: loads on first interaction, or 3s after page load -->
-  <script>
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-  (function () {
-    var done = false;
-    function loadGTM() {
-      if (done) return;
-      done = true;
-      var j = document.createElement('script');
-      j.async = true;
-      j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PVKBZV7';
-      document.head.appendChild(j);
-    }
-    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
-      window.addEventListener(e, loadGTM, { once: true, passive: true });
-    });
-    window.addEventListener('load', function () { setTimeout(loadGTM, 3000); });
-  })();
-  </script>
+  <style>
+    /* ── Figma-style Testimonials ───────────────────────────────── */
+    .figma-testimonial { padding:80px var(--px); background:linear-gradient(91deg,rgba(241,244,249,.5) 0%,rgba(173,217,243,.5) 15%,rgba(160,182,229,.5) 33%,rgba(8,173,252,.2) 49%,rgba(160,182,229,.5) 68%,rgba(173,217,243,.5) 83%,rgba(245,248,253,.5) 100%); }
+    .figma-testimonial__inner { max-width:1440px; margin:0 auto; display:flex; align-items:center; gap:80px; }
+    .figma-testimonial__left { flex-shrink:0; width:300px; display:flex; flex-direction:column; gap:40px; }
+    .figma-testimonial__heading {  font-size:60px; font-weight:700; color:var(--navy); line-height:1.1; }
+    .figma-testimonial__nav { display:flex; flex-direction:column; gap:20px; align-items:flex-end; }
+    .figma-testimonial__arrows { display:flex; gap:16px; }
+    .figma-testimonial__arrow { width:64px; height:64px; border-radius:10px; border:1.5px solid var(--gray-mid); background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; transition:background .2s,color .2s; }
+    .figma-testimonial__arrow:hover { background:var(--navy); color:#fff; }
+    .figma-testimonial__bar-wrap { height:16px; background:var(--gray-mid); border-radius:10px; width:100%; }
+    .figma-testimonial__bar { height:16px; background:var(--sub); border-radius:10px; width:40%; }
+    .figma-testimonial__card { flex:1; background:#fff; border:0.2px solid var(--dark); border-radius:20px; box-shadow:0 4px 2px rgba(0,0,0,.1); padding:60px 56px 56px; }
+    .figma-testimonial__stars { font-size:26px; color:#f5c518; letter-spacing:4px; margin-bottom:48px; }
+    .figma-testimonial__quote {  font-size:22px; font-weight:300; color:#000; line-height:1.6; margin-bottom:40px; }
+    .figma-testimonial__author-row { display:flex; align-items:flex-end; gap:24px; }
+    .figma-testimonial__avatar { width:72px; height:72px; border-radius:50%; background:var(--gray-mid); flex-shrink:0; }
+    .figma-testimonial__role {  font-size:17px; font-weight:500; color:var(--sub); margin-bottom:8px; }
+    .figma-testimonial__company {  font-size:15px; color:var(--sub); }
+    @media(max-width:1200px){ .figma-testimonial__inner{flex-direction:column;} .figma-testimonial__left{width:100%;} .figma-testimonial__heading{font-size:48px;} }
+    @media(max-width:768px){ .figma-testimonial__quote{font-size:19px;} .figma-testimonial__heading{font-size:36px;} }
+  </style>
+
+  <!-- Google Tag Manager (async) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVKBZV7');</script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVKBZV7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
