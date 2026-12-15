@@ -421,7 +421,90 @@
       "source": "/efficient-network-management",
       "destination": "/",
       "permanent": false
-    }
+    },
+    {
+  "source": "/blog/how-do-it-network-support-services-improve-business-continuity",
+  "destination": "/resources/blogs",
+  "permanent": false
+},
+{
+  "source": "/services/remote-access-solution",
+  "destination": "/services/remote-working-solutions",
+  "permanent": true
+},
+{
+  "source": "/blog/leveraging-cloud-networking-for-business-efficiency",
+  "destination": "/resources/blogs/cloud-networking-efficiency",
+  "permanent": true
+},
+{
+  "source": "/blog/is-your-sme-network-holding-your-business-back-heres-what-a-consultant-can-fix",
+  "destination": "/resources/blogs/sme-network-consultancy",
+  "permanent": true
+},
+{
+  "source": "/latest-news/wireless-vs-wired-networks",
+  "destination": "/resources/blogs/wireless-vs-wired-networks",
+  "permanent": true
+},
+{
+  "source": "/latest-news/key-elements-of-a-resilient-network",
+  "destination": "/resources/blogs/resilient-network-design",
+  "permanent": true
+},
+{
+  "source": "/industries/professional-services",
+  "destination": "/industries/financial-services",
+  "permanent": true
+},
+{
+  "source": "/blog/office-networking-services-for-secure-business-growth",
+  "destination": "/resources/blogs/business-network-components",
+  "permanent": true
+},
+{
+  "source": "/blog/expert-network-consulting-solutions-for-business",
+  "destination": "/resources/blogs/network-consultancy-services",
+  "permanent": true
+},
+{
+  "source": "/latest-news/3-networking-trends-for-2022",
+  "destination": "/resources/blogs/cloud-networking-benefits",
+  "permanent": true
+},
+{
+  "source": "/404",
+  "destination": "/",
+  "permanent": true
+},
+{
+  "source": "/resources/blogs/network-cabling-installation-uk-business-guide",
+  "destination": "/resources/blogs/network-cabling-installation",
+  "permanent": true
+},
+{
+  "source": "/resources/blogs/network-design-and-implementation",
+  "destination": "/resources/blogs/network-design-implementation",
+  "permanent": true
+}
+,
+{
+  "source": "/resources/blogs/ai-network-management-uk-businesses",
+  "destination": "/resources/blogs/continuous-network-monitoring",
+  "permanent": true
+}
+,
+{
+  "source": "/resources/blogs/types-of-it-networks",
+  "destination": "/resources/blogs/remote-work-network-security",
+  "permanent": true
+}
+,
+{
+  "source": "/resources/blogs/network-design-and-implementation",
+  "destination": "/resources/blogs/professional-it-services",
+  "permanent": true
+}
   ],
   "proxy": {
     "entrypoint": "middleware.js",
