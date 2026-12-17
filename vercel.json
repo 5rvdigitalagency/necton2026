@@ -52,6 +52,12 @@
       "destination": "/images/misc/avatars/testimonial-avatar-head-of-operations.jpg",
       "permanent": false
     },
+      {
+      "source": "/resources/blogs/network-continuity-solutions-uk-businesses",
+      "destination": "/resources/blogs/remote-work-network-security",
+      "permanent": false
+    },
+    
     {
       "source": "/images/pages/unique/resources-blog-post-12-resources.jpg",
       "destination": "/images/pages/unique/resources-blog-post-12-resources.png",
@@ -394,6 +400,11 @@
     },
     {
       "source": "/services/network-design-deployment",
+      "destination": "/services/network-design-and-deployment",
+      "permanent": false
+    },
+    {
+      "source": "/services/network-design",
       "destination": "/services/network-design-and-deployment",
       "permanent": false
     },
