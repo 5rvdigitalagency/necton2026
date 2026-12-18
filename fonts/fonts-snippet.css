@@ -1,0 +1,22 @@
+/* Replace the src lines in your existing @font-face rules with these.
+   WOFF2 first, original TTF kept as a fallback. Keep your existing
+   font-family name if it differs from 'Google Sans Flex'. */
+
+@font-face { font-family:'Google Sans Flex'; font-weight:100; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-100.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-100.ttf') format('truetype'); }
+@font-face { font-family:'Google Sans Flex'; font-weight:200; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-200.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-200.ttf') format('truetype'); }
+@font-face { font-family:'Google Sans Flex'; font-weight:300; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-300.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-300.ttf') format('truetype'); }
+@font-face { font-family:'Google Sans Flex'; font-weight:400; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-400.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-400.ttf') format('truetype'); }
+@font-face { font-family:'Google Sans Flex'; font-weight:500; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-500.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-500.ttf') format('truetype'); }
+@font-face { font-family:'Google Sans Flex'; font-weight:600; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-600.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-600.ttf') format('truetype'); }
+@font-face { font-family:'Google Sans Flex'; font-weight:700; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-700.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-700.ttf') format('truetype'); }
+@font-face { font-family:'Google Sans Flex'; font-weight:800; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-800.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-800.ttf') format('truetype'); }
+@font-face { font-family:'Google Sans Flex'; font-weight:900; font-style:normal; font-display:swap;
+  src:url('/fonts/Google-Sans-Flex-900.woff2') format('woff2'), url('/fonts/Google-Sans-Flex-900.ttf') format('truetype'); }
