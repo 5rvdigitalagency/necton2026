@@ -9,8 +9,9 @@
   <meta name="google-site-verification" content="UMvzdXxOFVqZL5BV0Z31FdlaoXjKmD450rZ5TB-qWXI" />
   <link rel="icon" type="image/png" sizes="32x32" href="/images/misc/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/misc/favicon-180.png">
-  <link rel="preload" href="/fonts/Google-Sans-Flex-400.ttf" as="font" type="font/ttf" crossorigin>
-
+  <link rel="preload" href="/fonts/Google-Sans-Flex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Google-Sans-Flex-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/images/pages/unique/services-banner.webp" type="image/webp" fetchpriority="high">
   <!-- Critical, blocking -->
   <link rel="stylesheet" href="/css/global.css">
 
@@ -57,7 +58,33 @@
   </script>
 
   <!-- Google Tag Manager (async) -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVKBZV7');</script>
+      <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function loadGTM() {
+        if (window.__gtmLoaded) return;
+        window.__gtmLoaded = true;
+        window.dataLayer.push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js'
+        });
+        var j = document.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PVKBZV7';
+        document.head.appendChild(j);
+      }
+      // Load on first interaction...
+      ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function(evt) {
+        window.addEventListener(evt, loadGTM, {
+          once: true,
+          passive: true
+        });
+      });
+      // ...or after the page has loaded, as a fallback for visitors who don't interact
+      window.addEventListener('load', function() {
+        setTimeout(loadGTM, 3000);
+      });
+    </script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVKBZV7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -585,5 +612,6 @@
   <script src="/js/accessibility.js" defer></script>
   <script src="/js/search-index.js" defer></script>
   <script src="/js/search.js" defer></script>
+   <script src="/js/netcon-chat.js" defer></script>
 </body>
 </html>

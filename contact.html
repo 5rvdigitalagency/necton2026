@@ -22,7 +22,33 @@
 }
   </script>
     <meta name="google-site-verification" content="UMvzdXxOFVqZL5BV0Z31FdlaoXjKmD450rZ5TB-qWXI" />
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVKBZV7');</script>
+  <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function loadGTM() {
+        if (window.__gtmLoaded) return;
+        window.__gtmLoaded = true;
+        window.dataLayer.push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js'
+        });
+        var j = document.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PVKBZV7';
+        document.head.appendChild(j);
+      }
+      // Load on first interaction...
+      ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function(evt) {
+        window.addEventListener(evt, loadGTM, {
+          once: true,
+          passive: true
+        });
+      });
+      // ...or after the page has loaded, as a fallback for visitors who don't interact
+      window.addEventListener('load', function() {
+        setTimeout(loadGTM, 3000);
+      });
+    </script>
 
 <meta charset="UTF-8">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/misc/favicon-32.png">
@@ -649,5 +675,6 @@
 
 })();
 </script>
+ <script src="js/netcon-chat.js" defer></script>
 </body>
 </html>
