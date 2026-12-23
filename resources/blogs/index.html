@@ -28,10 +28,10 @@
 }
   </script>
 
-    <meta name="google-site-verification" content="UMvzdXxOFVqZL5BV0Z31FdlaoXjKmD450rZ5TB-qWXI" />
+  <meta name="google-site-verification" content="UMvzdXxOFVqZL5BV0Z31FdlaoXjKmD450rZ5TB-qWXI" />
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVKBZV7');</script>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/misc/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/misc/favicon-180.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,21 +44,22 @@
   <meta property="og:image" content="https://network-consultancy.com/images/misc/it-networking.jpg">
   <title>Expert IT, Network &amp; Cyber Security Blog</title>
   <meta name="description" content="Stay informed with expert insights, industry trends, and practical advice on networking, cybersecurity, and IT strategy.">
-  <!-- Blogs: /resources/blogs -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Explore the Latest Network and IT Insights" />
-<meta name="twitter:description" content="Read practical articles covering network support, cybersecurity, infrastructure, connectivity and emerging technology." />
-<meta name="twitter:image" content="https://network-consultancy.com/images/misc/it-networking.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Explore the Latest Network and IT Insights" />
+  <meta name="twitter:description" content="Read practical articles covering network support, cybersecurity, infrastructure, connectivity and emerging technology." />
+  <meta name="twitter:image" content="https://network-consultancy.com/images/misc/it-networking.jpg" />
+
+  <!-- Critical CSS: loaded as a normal blocking stylesheet so styles exist before first paint -->
   <link rel="stylesheet" href="/css/global.css">
-      <!-- Critical, blocking -->
-    <!-- Non-critical, deferred -->
-    <link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-      <link rel="stylesheet" href="/css/animations.css">
-    </noscript>
-    <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript>
-      <link rel="stylesheet" href="/css/accessibility.css"> </noscript> <script src="/js/schema.js" defer></script>
+  <link rel="stylesheet" href="/css/animations.css">
+
+  <!-- Non-critical: deferred -->
+  <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="/css/accessibility.css">
+  </noscript>
+
+  <script src="/js/schema.js" defer></script>
 
   <style>
     .nd-contact.section-shell { margin-top: 100px; }
@@ -74,10 +75,6 @@
       max-width: 1440px;
       margin: 0 auto;
     }
-    
-    /* @media (max-width: 1200px) { .nc-hero__title { font-size: 46px; } }
-    @media (max-width: 768px) { .nc-hero { padding: 108px var(--px) 44px; background-image: url(/images/pages/unique/banner-icons/blog-icon.svg); background-repeat: no-repeat; background-size: 250px auto; background-position: right -24px top -24px; } .nc-hero__title { font-size: 42px; } .nc-hero__sub { font-size: 17px; } .page-hero__cta-btn { margin-top: 20px; font-size: 14px; min-height: 44px; min-width: 0; padding: 0 24px; } }
-    @media (max-width: 480px) { .nc-hero__title { font-size: 28px; } } */
 
     .blog-intro,
     .blog-latest {
@@ -104,6 +101,8 @@
       margin-bottom: 12px;
       max-width: 1380px;
     }
+
+    /* ===== Featured card ===== */
     .blog-featured__card {
       display: grid;
       grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
@@ -122,17 +121,17 @@
     }
     .blog-featured__media {
       min-height: 320px;
-      background: #a5a8b0;
+      background: #e6ebf1;            /* neutral placeholder, close to the image tones */
       overflow: hidden;
+      position: relative;
     }
-    .blog-featured__media picture,
     .blog-featured__media img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-    }
-    .blog-featured__media img {
       object-fit: cover;
+      display: block;
     }
     .blog-featured__content {
       padding: 30px 30px 28px;
@@ -185,6 +184,7 @@
       color: var(--blue);
     }
 
+    /* ===== Results and filters ===== */
     .blog-results {
       background: #f7f9fc;
       border-radius: 10px;
@@ -251,6 +251,7 @@
       font-weight: 500;
     }
 
+    /* ===== Blog list ===== */
     .blog-list {
       display: flex;
       flex-direction: column;
@@ -271,11 +272,13 @@
       transform: translateY(-3px);
       box-shadow: 0 10px 24px rgba(19,32,63,.10);
     }
-    @media(prefers-reduced-motion:reduce){ .blog-item, .blog-item:hover { transition:none; transform:none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .blog-item, .blog-item:hover { transition: none; transform: none; }
+    }
     .blog-item__media {
       height: 170px;
       border-radius: 12px;
-      background: #a5a8b0;
+      background: #e6ebf1;            /* same neutral placeholder as the featured card */
       position: relative;
       overflow: hidden;
     }
@@ -287,6 +290,13 @@
     }
     .blog-item__media img {
       object-fit: cover;
+    }
+    /* Items without an image: drop the empty grey box and give the text the full row */
+    .blog-item__media:not(:has(img)) {
+      display: none;
+    }
+    .blog-item:has(.blog-item__media:not(:has(img))) {
+      grid-template-columns: 1fr;
     }
     .blog-item__date {
       position: absolute;
@@ -392,8 +402,6 @@
       background: var(--blue);
       color: #fff;
     }
-
-    
 
     .faq-divider--hidden {
       display: none;
@@ -525,12 +533,13 @@
   </style>
 </head>
 <body>
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVKBZV7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVKBZV7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div id="site-navbar"></div>
- <script src="/js/navbar.js" defer></script>
+  <script src="/js/navbar.js" defer></script>
+
   <main id="main">
     <section class="nc-hero-wrap" aria-label="Page hero">
       <div class="nc-hero">
@@ -553,40 +562,26 @@
           <p>Every article is written by experienced consultants and focuses on real-world challenges, proven approaches and best practices that organisations can apply across their IT environments.</p>
         </section>
 
-        <!-- <section class="blog-featured animate-fade-up" aria-labelledby="featured-article-heading" id="latest-articles">
-          <a class="blog-featured__card" href="/resources/blogs/business-network-components">
+        <!-- Featured card: static fallback content. The script below only replaces it if a listed post is newer. -->
+        <section class="blog-featured animate-fade-up is-visible" aria-labelledby="featured-article-heading" id="latest-articles">
+          <a class="blog-featured__card" id="latest-post-link" href="/resources/blogs/identify-network-security-weaknesses">
             <div class="blog-featured__media">
-              <picture>
-                <source srcset="/images/pages/unique/resources-blog-business-network-components.webp" type="image/webp">
-                <img src="/images/pages/unique/resources-blog-business-network-components.jpg" alt="Expert business network services trusted by ambitious UK firms, your #1 nationwide business networking service" loading="lazy" width="1800" height="1200">
-              </picture>
+              <img id="latest-post-img"
+                   src="https://csfvjpvkzzehvrgmftlj.supabase.co/storage/v1/object/public/blog-media/cms/blog/1792759566444-network-security-weaknesses.jpg"
+                   alt="A network engineer checks firewall rules, remote access and devices to identify network security risks before an attack."
+                   width="1800" height="1200"
+                   loading="eager" fetchpriority="high" decoding="async">
             </div>
             <div class="blog-featured__content">
-              <p class="blog-featured__eyebrow">Featured Article</p>
-              <p class="blog-featured__meta">21/07/2026 • Infrastructure</p>
-              <h2 class="blog-featured__title" id="featured-article-heading">10 Essential Components of a Modern Business Network</h2>
-              <p class="blog-featured__text">A practical guide covering business network services, network design consulting, network installation planning, and the role of a specialist network management company in long-term resilience.</p>
-              <span class="blog-featured__cta">Read featured article &rarr;</span>
+              <p class="blog-featured__eyebrow">Latest Article</p>
+              <p class="blog-featured__meta" id="latest-post-meta">23/10/2026 • Network Security</p>
+              <h2 class="blog-featured__title" id="featured-article-heading">How to Identify Network Security Weaknesses Before Attackers Find Them</h2>
+              <p class="blog-featured__text" id="latest-post-excerpt">Learn how IT consultancy services help UK firms identify network security weaknesses, review access controls and updates, and prioritise fixes.</p>
+              <span class="blog-featured__cta">Read latest article →</span>
             </div>
           </a>
-        </section> -->
-<section class="blog-featured animate-fade-up is-visible" aria-labelledby="featured-article-heading" id="latest-articles">
-  <a class="blog-featured__card" id="latest-post-link" href="/resources/blogs/identify-network-security-weaknesses">
-    <div class="blog-featured__media">
-      <img id="latest-post-img"
-           src="https://csfvjpvkzzehvrgmftlj.supabase.co/storage/v1/object/public/blog-media/cms/blog/1792759566444-network-security-weaknesses.jpg"
-           alt="A network engineer checks firewall rules, remote access and devices to identify network security risks before an attack."
-           loading="lazy" width="1800" height="1200">
-    </div>
-    <div class="blog-featured__content">
-      <p class="blog-featured__eyebrow">Latest Article</p>
-      <p class="blog-featured__meta" id="latest-post-meta">23/10/2026 • Network Security</p>
-      <h2 class="blog-featured__title" id="featured-article-heading">How to Identify Network Security Weaknesses Before Attackers Find Them</h2>
-      <p class="blog-featured__text" id="latest-post-excerpt">Learn how IT consultancy services help UK firms identify network security weaknesses, review access controls and updates, and prioritise fixes.</p>
-      <span class="blog-featured__cta">Read latest article →</span>
-    </div>
-  </a>
-</section>
+        </section>
+
         <section class="blog-latest animate-fade-up" aria-labelledby="latest-heading">
           <h2 id="latest-heading">Latest Articles</h2>
           <p>Browse articles covering network infrastructure, cybersecurity, cloud connectivity, managed IT services, remote access, and AI-ready environments.</p>
@@ -607,19 +602,23 @@
 
           <div class="blog-list stagger-children" id="blog-list">
             <article class="blog-item animate-fade-up">
-  <div class="blog-item__media">
-    <picture>
-      <source srcset="/images/pages/unique/resources-blog-post-12-resources.webp" type="image/webp">
-      <img src="/images/pages/unique/resources-blog-post-12-resources.webp" alt="UK businesses embrace network consulting solutions for growth nationwide with expert network support" loading="lazy">
-    </picture>
-    <span class="blog-item__date">27/07/26</span>
-  </div>
-  <div class="blog-item__content">
-    <h3>How Long Does a Network Audit Take? A Complete Guide to UK Businesses</h3>
-    <p>Discover how long a network audit takes for UK businesses, what influences the timeline, what the process involves, and how expert audits improve security and performance.</p>
-    <a class="blog-item__link" href="/resources/blogs/network-audit-timeline-uk-businesses">Read More</a>
-  </div>
-</article>
+              <div class="blog-item__media">
+                <picture>
+                  <source srcset="/images/pages/unique/resources-blog-post-12-resources.webp" type="image/webp">
+                  <img src="/images/pages/unique/resources-blog-post-12-resources.webp"
+                       alt="UK businesses embrace network consulting solutions for growth nationwide with expert network support"
+                       width="400" height="170"
+                       loading="eager" fetchpriority="high" decoding="async">
+                </picture>
+                <span class="blog-item__date">27/07/26</span>
+              </div>
+              <div class="blog-item__content">
+                <h3>How Long Does a Network Audit Take? A Complete Guide to UK Businesses</h3>
+                <p>Discover how long a network audit takes for UK businesses, what influences the timeline, what the process involves, and how expert audits improve security and performance.</p>
+                <a class="blog-item__link" href="/resources/blogs/network-audit-timeline-uk-businesses">Read More</a>
+              </div>
+            </article>
+
             <article class="blog-item animate-fade-up">
               <div class="blog-item__media">
                 <span class="blog-item__date">17/07/26</span>
@@ -675,7 +674,7 @@
               </div>
             </article>
           </div>
-          
+
           <!-- Pagination -->
           <div class="blog-pagination" id="blog-pagination">
             <!-- Populated by JS -->
@@ -685,61 +684,59 @@
     </section>
 
     <section class="svc-cta-band" aria-label="Need advice section">
- <div class="net-cta-tags" aria-hidden="true">
+      <div class="net-cta-tags" aria-hidden="true">
 
-  <div class="net-cta-track net-cta-track-left">
-    <div class="net-cta-tag-group">
-      <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-           <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-           <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-    </div>
+        <div class="net-cta-track net-cta-track-left">
+          <div class="net-cta-tag-group">
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+          </div>
+          <div class="net-cta-tag-group">
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+          </div>
+        </div>
 
-    <div class="net-cta-tag-group">
-      <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-                 <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-           <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-    </div>
-  </div>
+        <div class="net-cta-track net-cta-track-right">
+          <div class="net-cta-tag-group">
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+          </div>
+          <div class="net-cta-tag-group">
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+            <span>Servers</span>
+            <span>Switches</span>
+            <span>Wireless</span>
+          </div>
+        </div>
 
-  <div class="net-cta-track net-cta-track-right">
-    <div class="net-cta-tag-group">
-      <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-                 <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-           <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-    </div>
-
-    <div class="net-cta-tag-group">
-      <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-                 <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-           <span>Servers</span>
-      <span>Switches</span>
-      <span>Wireless</span>
-    </div>
-  </div>
-
-</div>
+      </div>
       <div class="svc-cta-band__card animate-fade-up">
         <h2>Need Advice on Your Network?</h2>
         <p class="svc-cta-band__text">Whether you are troubleshooting an existing environment, planning a new deployment or reviewing your security strategy, our experienced consultants are ready to help with practical recommendations tailored to your business.</p>
@@ -748,44 +745,42 @@
     </section>
 
     <section class="nd-faq section-shell animate-fade-up my-lg-100" aria-labelledby="faq-h">
-  <div class="nd-faq__left">
-    <h2 class="section-title" id="faq-h">Frequently asked questions</h2>
-    <p>Still have questions? Get connected to our support team.</p>
-    <a href="/contact" class="nd-faq__cta">Ask Our Engineers a Question</a>
-  </div>
-<div class="nd-faq__right" >
+      <div class="nd-faq__left">
+        <h2 class="section-title" id="faq-h">Frequently asked questions</h2>
+        <p>Still have questions? Get connected to our support team.</p>
+        <a href="/contact" class="nd-faq__cta">Ask Our Engineers a Question</a>
+      </div>
+      <div class="nd-faq__right">
 
-  <h3 class="nd-faq__item">
-    <span>What topics do your articles cover?</span>
-    <strong>−</strong>
-  </h3>
-  <p class="nd-faq__panel">
-    Our Resource Centre covers network infrastructure, cybersecurity, cloud connectivity, business continuity, managed IT support, remote access, wireless networking, vendor technologies and best practices for maintaining secure and reliable business networks.
-  </p>
+        <h3 class="nd-faq__item">
+          <span>What topics do your articles cover?</span>
+          <strong>−</strong>
+        </h3>
+        <p class="nd-faq__panel">
+          Our Resource Centre covers network infrastructure, cybersecurity, cloud connectivity, business continuity, managed IT support, remote access, wireless networking, vendor technologies and best practices for maintaining secure and reliable business networks.
+        </p>
 
-  <h3 class="nd-faq__item">
-    <span>Who is this blog for?</span>
-    <strong>+</strong>
-  </h3>
-  <p class="nd-faq__panel" hidden>
-    The blog is designed for business owners, directors, and IT managers who need practical insights on network design, performance, security, and day-to-day operational resilience.
-  </p>
+        <h3 class="nd-faq__item">
+          <span>Who is this blog for?</span>
+          <strong>+</strong>
+        </h3>
+        <p class="nd-faq__panel" hidden>
+          The blog is designed for business owners, directors, and IT managers who need practical insights on network design, performance, security, and day-to-day operational resilience.
+        </p>
 
-  <h3 class="nd-faq__item">
-    <span>How can these insights help my business?</span>
-    <strong>+</strong>
-  </h3>
-  <p class="nd-faq__panel" hidden>
-    These insights can help you make better technology decisions, reduce risk, improve uptime, and plan infrastructure changes with clearer priorities and fewer surprises.
-  </p>
+        <h3 class="nd-faq__item">
+          <span>How can these insights help my business?</span>
+          <strong>+</strong>
+        </h3>
+        <p class="nd-faq__panel" hidden>
+          These insights can help you make better technology decisions, reduce risk, improve uptime, and plan infrastructure changes with clearer priorities and fewer surprises.
+        </p>
 
-</div>
+      </div>
+    </section>
 
-</section>
-
-  
-  <script src="/js/form-source-tracking.js"></script>
-  <script src="/js/contact.js"></script>
+    <script src="/js/form-source-tracking.js"></script>
+    <script src="/js/contact.js"></script>
   </main>
 
   <div id="site-footer"></div>
@@ -799,62 +794,66 @@
   <script src="/js/blog-cms.js" defer></script>
   <script src="/js/search.js" defer></script>
 
-<script>
-(function () {
-  const list = document.getElementById('blog-list');
-  if (!list) return;
+  <script>
+  (function () {
+    const list  = document.getElementById('blog-list');
+    const link  = document.getElementById('latest-post-link');
+    const img   = document.getElementById('latest-post-img');
+    const meta  = document.getElementById('latest-post-meta');
+    const title = document.getElementById('featured-article-heading');
+    const text  = document.getElementById('latest-post-excerpt');
+    if (!list || !link || !img || !meta || !title || !text) return;
 
-  const link  = document.getElementById('latest-post-link');
-  const img   = document.getElementById('latest-post-img');
-  const meta  = document.getElementById('latest-post-meta');
-  const title = document.getElementById('featured-article-heading');
-  const text  = document.getElementById('latest-post-excerpt');
+    // Accepts DD/MM/YY or DD/MM/YYYY
+    const toDate = s => {
+      const m = (s || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+      if (!m) return null;
+      const y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+      return new Date(y, +m[2] - 1, +m[1]);
+    };
 
-  // Accepts DD/MM/YY or DD/MM/YYYY
-  const toDate = s => {
-    const m = (s || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
-    if (!m) return null;
-    const y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
-    return new Date(y, +m[2] - 1, +m[1]);
-  };
+    const featuredDate = toDate(meta.textContent.split('•')[0]);
 
-  let currentDate = toDate(meta.textContent.split('•')[0]);
+    function newestListed() {
+      let best = null;
+      list.querySelectorAll('.blog-item').forEach(item => {
+        const d = toDate(item.querySelector('.blog-item__date')?.textContent);
+        if (d && (!best || d > best.d)) best = { d, item };
+      });
+      return best;
+    }
 
-  async function update() {
-    let best = null;
-    list.querySelectorAll('.blog-item').forEach(item => {
-      const d = toDate(item.querySelector('.blog-item__date')?.textContent);
-      if (d && (!best || d > best.d)) best = { d, item };
-    });
-    // Only replace if the post is newer than what the card already shows
-  if (!best) return;
-    currentDate = best.d;
+    function update() {
+      const best = newestListed();
+      if (!best) return;
 
-    const item = best.item;
-    const href = item.querySelector('.blog-item__link')?.getAttribute('href');
-    const itemImg = item.querySelector('.blog-item__media img');
+      // Only replace the featured card when a listed post is genuinely newer
+      if (featuredDate && best.d <= featuredDate) return;
 
-    if (href) link.href = href;
-    title.textContent = item.querySelector('h3')?.textContent.trim() || '';
-    text.textContent  = item.querySelector('.blog-item__content p')?.textContent.trim() || '';
-    if (itemImg?.src) { img.src = itemImg.src; img.alt = itemImg.alt || title.textContent; }
+      const item    = best.item;
+      const href    = item.querySelector('.blog-item__link')?.getAttribute('href');
+      const itemImg = item.querySelector('.blog-item__media img');
+      const newSrc  = itemImg?.currentSrc || itemImg?.src;
 
-    const dateText = best.d.toLocaleDateString('en-GB');   // DD/MM/YYYY
-    meta.textContent = dateText;
+      if (href) link.href = href;
+      title.textContent = item.querySelector('h3')?.textContent.trim() || '';
+      text.textContent  = item.querySelector('.blog-item__content p')?.textContent.trim() || '';
+      meta.textContent  = best.d.toLocaleDateString('en-GB');
 
-    // Optional: add the category from the post's own meta tag
-    try {
-      if (!href) return;
-      const html = await (await fetch(href)).text();
-      const doc = new DOMParser().parseFromString(html, 'text/html');
-      const cat = doc.querySelector('meta[property="article:section"]')?.content;
-      if (cat) meta.textContent = dateText + ' • ' + cat;
-    } catch (e) {}
-  }
+      // Preload the new image, then swap it in once it is ready, so there is no blank frame
+      if (newSrc && newSrc !== img.src) {
+        const pre = new Image();
+        pre.onload = () => {
+          img.src = newSrc;
+          img.alt = itemImg.alt || title.textContent;
+        };
+        pre.src = newSrc;
+      }
+    }
 
-  new MutationObserver(update).observe(list, { childList: true, subtree: true });
-  update();
-})();
-</script>
+    update();
+    new MutationObserver(update).observe(list, { childList: true, subtree: true });
+  })();
+  </script>
 </body>
 </html>
