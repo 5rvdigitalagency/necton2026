@@ -1,4 +1,3 @@
-
 import fs from 'node:fs';
 import path from 'node:path';
 import { supabaseAdmin } from '../lib/cms/database.js';
@@ -107,7 +106,8 @@ function getHtmlFiles(directory, results = []) {
   return results;
 }
 
-// Convert physical HTML paths into website URLs.
+// Convert physical HTML paths into website URLs (no trailing slash,
+// matching trailingSlash: false in vercel.json).
 function getPageUrl(file) {
   const relativePath = path.relative(ROOT_DIR, file)
     .split(path.sep)
@@ -118,12 +118,54 @@ function getPageUrl(file) {
   if (relativePath.toLowerCase() === 'index.html') {
     urlPath = '/';
   } else if (/\/index\.html$/i.test(relativePath)) {
-    urlPath = '/' + relativePath.replace(/\/index\.html$/i, '/');
+    urlPath = '/' + relativePath.replace(/\/index\.html$/i, '');
   } else {
     urlPath = '/' + relativePath.replace(/\.html$/i, '');
   }
 
   return new URL(urlPath, BASE_URL).href;
+}
+
+// Reduce a path to the form used for comparisons:
+// "/about.html" -> "/about", "/services/" -> "/services", "/services/index" -> "/services"
+function normalisePath(p) {
+  if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+  return p.replace(/\.html$/i, '').replace(/\/index$/i, '') || '/';
+}
+
+// Map each redirect source to its destination, using the same
+// normalisation as the sitemap paths. The first matching rule wins,
+// as it does on Vercel.
+function loadRedirectMap() {
+  const config = JSON.parse(
+    fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8')
+  );
+
+  const map = new Map();
+
+  for (const redirect of config.redirects || []) {
+    const from = normalisePath(redirect.source);
+
+    if (!map.has(from)) {
+      map.set(from, normalisePath(redirect.destination));
+    }
+  }
+
+  return map;
+}
+
+// Follow chains (A -> B -> C) to the final destination.
+// The seen-set stops the loop if a redirect cycle exists.
+function resolveFinal(pathname, redirectMap) {
+  const seen = new Set();
+  let current = pathname;
+
+  while (redirectMap.has(current) && !seen.has(current)) {
+    seen.add(current);
+    current = redirectMap.get(current);
+  }
+
+  return current;
 }
 
 // Generate dynamic sitemap.
@@ -161,6 +203,9 @@ export default async function handler(request, response) {
 
         if (parsedUrl.origin !== BASE_URL) continue;
         if (parsedUrl.search || parsedUrl.hash) continue;
+
+        // Normalise the path so "/services/" and "/services" are one URL.
+        parsedUrl.pathname = normalisePath(parsedUrl.pathname);
 
         urlMap.set(parsedUrl.href, {
           loc: parsedUrl.href,
@@ -227,7 +272,29 @@ export default async function handler(request, response) {
       });
     }
 
-    // 4. Sort and prepare XML.
+    // 4. Replace redirecting URLs with their final destination.
+    // If the destination is already listed, the source is just removed.
+    const redirectMap = loadRedirectMap();
+
+    for (const loc of [...urlMap.keys()]) {
+      const pathname = normalisePath(new URL(loc).pathname);
+
+      if (!redirectMap.has(pathname)) continue;
+
+      const { lastmod } = urlMap.get(loc);
+      const finalUrl = new URL(
+        resolveFinal(pathname, redirectMap),
+        BASE_URL
+      ).href;
+
+      urlMap.delete(loc);
+
+      if (!urlMap.has(finalUrl)) {
+        urlMap.set(finalUrl, { loc: finalUrl, lastmod });
+      }
+    }
+
+    // 5. Sort and prepare XML.
     const pages = [...urlMap.values()]
       .sort((a, b) => a.loc.localeCompare(b.loc));
 
@@ -243,7 +310,7 @@ ${pages.map(page => `  <url>
   </url>`).join('\n')}
 </urlset>`;
 
-    // 5. Return XML.
+    // 6. Return XML.
     response.setHeader(
       'Content-Type',
       'application/xml; charset=utf-8'
