@@ -33,7 +33,7 @@
   "redirects": [
     { "source": "/images/misc/avatars/testimonial-avatar-Finance.jpg", "destination": "/images/misc/avatars/testimonial-avatar-head-of-operations.jpg", "permanent": false },
     { "source": "/resources/blogs/network-continuity-solutions-uk-businesses", "destination": "/resources/blogs/remote-work-network-security", "permanent": false },
-    { "source": "/images/pages/unique/resources-blog-post-12-resources.jpg", "destination": "/images/pages/unique/resources-blog-post-12-resources.png", "permanent": false },
+    { "source": "/images/pages/unique/resources-blog-post-12-resources.jpg", "destination": "/images/pages/unique/resources-blog-post-12-resources.webp", "permanent": false },
     { "source": "/services/managed-network-maintenance-support", "destination": "/services/managed-network-support", "permanent": false },
     { "source": "/blog", "destination": "/resources/blogs", "permanent": false },
     { "source": "/faqs", "destination": "/about", "permanent": false },
@@ -145,8 +145,6 @@
       "/accessibility.html",
       "/complaint-form",
       "/complaint-form.html",
-      "/contact-form",
-      "/contact-form.html",
       "/services",
       "/services",
       "/services",
