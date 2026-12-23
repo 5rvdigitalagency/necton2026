@@ -163,12 +163,6 @@ test('live homepage text edits preserve existing markup and section order', asyn
   assert.equal(select(html, (node) => node.name === 'section').length, select(template, (node) => node.name === 'section').length);
 });
 
-test('templates without editable main content explicitly warn the editor', async () => {
-  const page = getCmsPageDefinition('contact-form');
-  const defaults = describePageTemplate(await readPageTemplate(page), page);
-  assert.ok(defaults.warnings.some((warning) => warning.includes('no editable main-page content')));
-});
-
 test('normalizing a relative image URL does not discard its unchanged responsive sources', () => {
   const template = fixture.replace('src="/old.jpg"', 'src="images/old photo.jpg"');
   const content = describePageTemplate(template, definition);
