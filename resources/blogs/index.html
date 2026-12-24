@@ -124,7 +124,7 @@
       overflow: hidden;
       text-decoration: none;
       color: inherit;
-      transition: box-shadow .2s ease;   /* shadow only; no transform, so the image is not repainted on hover */
+      transition: box-shadow .2s ease;
     }
     .blog-featured__card:hover {
       box-shadow: 0 10px 24px rgba(19,32,63,.12);
@@ -135,7 +135,6 @@
       overflow: hidden;
       position: relative;
       isolation: isolate;
-      backface-visibility: hidden;
     }
     .blog-featured__media img {
       position: absolute;
@@ -144,7 +143,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      backface-visibility: hidden;
     }
     .blog-featured__content {
       padding: 30px 30px 28px;
@@ -582,22 +580,21 @@
           <p>Every article is written by experienced consultants and focuses on real-world challenges, proven approaches and best practices that organisations can apply across their IT environments.</p>
         </section>
 
-        <!-- Featured card: static fallback content. The script below only replaces it if a listed post is newer. -->
+        <!-- Featured card: filled from the newest item in #blog-list by the script below the results section -->
         <section class="blog-featured animate-fade-up is-visible" aria-labelledby="featured-article-heading" id="latest-articles">
-          <a class="blog-featured__card" id="latest-post-link" href="/resources/blogs/identify-network-security-weaknesses">
+          <a class="blog-featured__card" id="latest-post-link" href="#">
             <div class="blog-featured__media">
               <img id="latest-post-img"
-                   src="https://csfvjpvkzzehvrgmftlj.supabase.co/storage/v1/object/public/blog-media/cms/blog/1792759566444-network-security-weaknesses.jpg"
-                   alt="A network engineer checks firewall rules, remote access and devices to identify network security risks before an attack."
+                   alt=""
                    width="1800" height="1200"
                    sizes="(max-width: 1200px) 100vw, 520px"
-                   loading="eager" fetchpriority="high" decoding="sync">
+                   loading="eager" fetchpriority="high" decoding="async">
             </div>
             <div class="blog-featured__content">
               <p class="blog-featured__eyebrow">Latest Article</p>
-              <p class="blog-featured__meta" id="latest-post-meta">23/10/2026 • Network Security</p>
-              <h2 class="blog-featured__title" id="featured-article-heading">How to Identify Network Security Weaknesses Before Attackers Find Them</h2>
-              <p class="blog-featured__text" id="latest-post-excerpt">Learn how IT consultancy services help UK firms identify network security weaknesses, review access controls and updates, and prioritise fixes.</p>
+              <p class="blog-featured__meta" id="latest-post-meta"></p>
+              <h2 class="blog-featured__title" id="featured-article-heading"></h2>
+              <p class="blog-featured__text" id="latest-post-excerpt"></p>
               <span class="blog-featured__cta">Read latest article →</span>
             </div>
           </a>
@@ -622,14 +619,32 @@
           <p class="blog-results__meta" id="blog-results-meta">Here are your results for blogs showing 1-10 of results</p>
 
           <div class="blog-list stagger-children" id="blog-list">
-            <article class="blog-item animate-fade-up">
+            <article class="blog-item animate-fade-up" data-category="Network Security">
+              <div class="blog-item__media">
+                <picture>
+                  <source srcset="https://csfvjpvkzzehvrgmftlj.supabase.co/storage/v1/object/public/blog-media/cms/blog/1792759566444-network-security-weaknesses.jpg" type="image/jpeg">
+                  <img src="https://csfvjpvkzzehvrgmftlj.supabase.co/storage/v1/object/public/blog-media/cms/blog/1792759566444-network-security-weaknesses.jpg"
+                       alt="A network engineer checks firewall rules, remote access and devices to identify network security risks before an attack."
+                       width="400" height="170"
+                       loading="eager" fetchpriority="high" decoding="async">
+                </picture>
+                <span class="blog-item__date">23/10/26</span>
+              </div>
+              <div class="blog-item__content">
+                <h3>How to Identify Network Security Weaknesses Before Attackers Find Them</h3>
+                <p>Learn how IT consultancy services help UK firms identify network security weaknesses, review access controls and updates, and prioritise fixes.</p>
+                <a class="blog-item__link" href="/resources/blogs/identify-network-security-weaknesses">Read More</a>
+              </div>
+            </article>
+
+            <article class="blog-item animate-fade-up" data-category="Infrastructure">
               <div class="blog-item__media">
                 <picture>
                   <source srcset="/images/pages/unique/resources-blog-post-12-resources.webp" type="image/webp">
                   <img src="/images/pages/unique/resources-blog-post-12-resources.webp"
                        alt="UK businesses embrace network consulting solutions for growth nationwide with expert network support"
                        width="400" height="170"
-                       loading="eager" fetchpriority="high" decoding="sync">
+                       loading="eager" decoding="async">
                 </picture>
                 <span class="blog-item__date">27/07/26</span>
               </div>
@@ -640,7 +655,7 @@
               </div>
             </article>
 
-            <article class="blog-item animate-fade-up">
+            <article class="blog-item animate-fade-up" data-category="Infrastructure">
               <div class="blog-item__media">
                 <span class="blog-item__date">17/07/26</span>
               </div>
@@ -651,7 +666,7 @@
               </div>
             </article>
 
-            <article class="blog-item animate-fade-up">
+            <article class="blog-item animate-fade-up" data-category="Infrastructure">
               <div class="blog-item__media">
                 <span class="blog-item__date">15/07/26</span>
               </div>
@@ -662,7 +677,7 @@
               </div>
             </article>
 
-            <article class="blog-item animate-fade-up">
+            <article class="blog-item animate-fade-up" data-category="Infrastructure">
               <div class="blog-item__media">
                 <span class="blog-item__date">12/07/26</span>
               </div>
@@ -673,7 +688,7 @@
               </div>
             </article>
 
-            <article class="blog-item animate-fade-up">
+            <article class="blog-item animate-fade-up" data-category="Network Security">
               <div class="blog-item__media">
                 <span class="blog-item__date">10/07/26</span>
               </div>
@@ -684,9 +699,9 @@
               </div>
             </article>
 
-            <article class="blog-item animate-fade-up">
+            <article class="blog-item animate-fade-up" data-category="Cloud">
               <div class="blog-item__media">
-                <span class="blog-item__date">07/07/26</span>
+                <span class="blog-item__date">24/12/26</span>
               </div>
               <div class="blog-item__content">
                 <h3>Why Your Business Needs Cloud Networking - Key Benefits and Implementation Strategies??</h3>
@@ -701,6 +716,68 @@
             <!-- Populated by JS -->
           </div>
         </section>
+
+  <script>
+(function () {
+  const link    = document.getElementById('latest-post-link');
+  const img     = document.getElementById('latest-post-img');
+  const meta    = document.getElementById('latest-post-meta');
+  const title   = document.getElementById('featured-article-heading');
+  const excerpt = document.getElementById('latest-post-excerpt');
+  if (!link || !img || !meta || !title || !excerpt) return;
+
+  // Accepts DD/MM/YY or DD/MM/YYYY
+  const toDate = s => {
+    const m = (s || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+    if (!m) return null;
+    const y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+    return new Date(y, +m[2] - 1, +m[1]);
+  };
+
+  // Shows the newest post from the full set, regardless of category.
+  // posts: [{ title, excerpt, date: Date, href, image, imageAlt, category }]
+  function renderLatest(posts) {
+    const valid = (posts || []).filter(p => p && p.date instanceof Date && !isNaN(p.date));
+    if (!valid.length) return;
+
+    const latest = valid.reduce((a, b) => (b.date > a.date ? b : a));
+    const dateText = latest.date.toLocaleDateString('en-GB');
+
+    link.href           = latest.href || '#';
+    title.textContent   = latest.title || '';
+    excerpt.textContent = latest.excerpt || '';
+    meta.textContent    = latest.category ? `${dateText} • ${latest.category}` : dateText;
+
+    if (latest.image && img.getAttribute('src') !== latest.image) {
+      img.src = latest.image;
+    }
+    img.alt = latest.imageAlt || latest.title || '';
+  }
+
+  // blog-cms.js can call this with ALL posts after it loads them
+  window.NCRenderLatest = renderLatest;
+
+  // Initial render from the static list, before the CMS loads
+  function postsFromDom() {
+    const list = document.getElementById('blog-list');
+    if (!list) return [];
+    return Array.from(list.querySelectorAll('.blog-item')).map(item => {
+      const imgEl = item.querySelector('.blog-item__media img');
+      return {
+        title:    item.querySelector('h3')?.textContent.trim(),
+        excerpt:  item.querySelector('.blog-item__content p')?.textContent.trim(),
+        date:     toDate(item.querySelector('.blog-item__date')?.textContent),
+        href:     item.querySelector('.blog-item__link')?.getAttribute('href'),
+        image:    imgEl?.getAttribute('src'),
+        imageAlt: imgEl?.getAttribute('alt'),
+        category: item.dataset.category
+      };
+    });
+  }
+
+  renderLatest(postsFromDom());
+})();
+</script>
       </div>
     </section>
 
@@ -814,67 +891,5 @@
   <script src="/js/search-index.js" defer></script>
   <script src="/js/blog-cms.js" defer></script>
   <script src="/js/search.js" defer></script>
-
-  <script>
-  (function () {
-    const list  = document.getElementById('blog-list');
-    const link  = document.getElementById('latest-post-link');
-    const img   = document.getElementById('latest-post-img');
-    const meta  = document.getElementById('latest-post-meta');
-    const title = document.getElementById('featured-article-heading');
-    const text  = document.getElementById('latest-post-excerpt');
-    if (!list || !link || !img || !meta || !title || !text) return;
-
-    // Accepts DD/MM/YY or DD/MM/YYYY
-    const toDate = s => {
-      const m = (s || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
-      if (!m) return null;
-      const y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
-      return new Date(y, +m[2] - 1, +m[1]);
-    };
-
-    const featuredDate = toDate(meta.textContent.split('•')[0]);
-
-    function newestListed() {
-      let best = null;
-      list.querySelectorAll('.blog-item').forEach(item => {
-        const d = toDate(item.querySelector('.blog-item__date')?.textContent);
-        if (d && (!best || d > best.d)) best = { d, item };
-      });
-      return best;
-    }
-
-    function update() {
-      const best = newestListed();
-      if (!best) return;
-
-      // Only replace the featured card when a listed post is genuinely newer
-      if (featuredDate && best.d <= featuredDate) return;
-
-      const item    = best.item;
-      const href    = item.querySelector('.blog-item__link')?.getAttribute('href');
-      const itemImg = item.querySelector('.blog-item__media img');
-      const newSrc  = itemImg?.currentSrc || itemImg?.src;
-
-      if (href) link.href = href;
-      title.textContent = item.querySelector('h3')?.textContent.trim() || '';
-      text.textContent  = item.querySelector('.blog-item__content p')?.textContent.trim() || '';
-      meta.textContent  = best.d.toLocaleDateString('en-GB');
-
-      // Only assign src when the URL actually changes, and swap after preloading
-      if (newSrc && img.getAttribute('src') !== newSrc) {
-        const pre = new Image();
-        pre.onload = () => {
-          if (img.getAttribute('src') !== newSrc) img.src = newSrc;
-          img.alt = itemImg.alt || title.textContent;
-        };
-        pre.src = newSrc;
-      }
-    }
-
-    update();
-    new MutationObserver(update).observe(list, { childList: true, subtree: true });
-  })();
-  </script>
 </body>
 </html>
