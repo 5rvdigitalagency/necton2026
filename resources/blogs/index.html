@@ -49,7 +49,7 @@
   <meta name="twitter:description" content="Read practical articles covering network support, cybersecurity, infrastructure, connectivity and emerging technology." />
   <meta name="twitter:image" content="https://network-consultancy.com/images/misc/it-networking.jpg" />
 
-  <!-- Critical CSS: loaded as a normal blocking stylesheet so styles exist before first paint -->
+  <!-- Critical CSS: normal blocking stylesheets so styles exist before first paint -->
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/animations.css">
 
@@ -102,6 +102,17 @@
       max-width: 1380px;
     }
 
+    /* ===== Image containers: never animated, never hidden ===== */
+    .blog-featured__media,
+    .blog-featured__media img,
+    .blog-item__media,
+    .blog-item__media img {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+
     /* ===== Featured card ===== */
     .blog-featured__card {
       display: grid;
@@ -113,17 +124,18 @@
       overflow: hidden;
       text-decoration: none;
       color: inherit;
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: box-shadow .2s ease;   /* shadow only; no transform, so the image is not repainted on hover */
     }
     .blog-featured__card:hover {
-      transform: translateY(-3px);
       box-shadow: 0 10px 24px rgba(19,32,63,.12);
     }
     .blog-featured__media {
       min-height: 320px;
-      background: #e6ebf1;            /* neutral placeholder, close to the image tones */
+      background: #e6ebf1;
       overflow: hidden;
       position: relative;
+      isolation: isolate;
+      backface-visibility: hidden;
     }
     .blog-featured__media img {
       position: absolute;
@@ -132,6 +144,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      backface-visibility: hidden;
     }
     .blog-featured__content {
       padding: 30px 30px 28px;
@@ -278,7 +291,7 @@
     .blog-item__media {
       height: 170px;
       border-radius: 12px;
-      background: #e6ebf1;            /* same neutral placeholder as the featured card */
+      background: #e6ebf1;
       position: relative;
       overflow: hidden;
     }
@@ -291,13 +304,20 @@
     .blog-item__media img {
       object-fit: cover;
     }
-    /* Items without an image: drop the empty grey box and give the text the full row */
+
+    /* Items without a photo: keep the date badge, drop the empty photo area */
     .blog-item__media:not(:has(img)) {
-      display: none;
+      height: auto;
+      min-height: 44px;
+      background: none;
+      border-radius: 0;
+      overflow: visible;
     }
-    .blog-item:has(.blog-item__media:not(:has(img))) {
-      grid-template-columns: 1fr;
+    .blog-item__media:not(:has(img)) .blog-item__date {
+      position: static;
+      display: inline-block;
     }
+
     .blog-item__date {
       position: absolute;
       right: 10px;
@@ -570,7 +590,8 @@
                    src="https://csfvjpvkzzehvrgmftlj.supabase.co/storage/v1/object/public/blog-media/cms/blog/1792759566444-network-security-weaknesses.jpg"
                    alt="A network engineer checks firewall rules, remote access and devices to identify network security risks before an attack."
                    width="1800" height="1200"
-                   loading="eager" fetchpriority="high" decoding="async">
+                   sizes="(max-width: 1200px) 100vw, 520px"
+                   loading="eager" fetchpriority="high" decoding="sync">
             </div>
             <div class="blog-featured__content">
               <p class="blog-featured__eyebrow">Latest Article</p>
@@ -608,7 +629,7 @@
                   <img src="/images/pages/unique/resources-blog-post-12-resources.webp"
                        alt="UK businesses embrace network consulting solutions for growth nationwide with expert network support"
                        width="400" height="170"
-                       loading="eager" fetchpriority="high" decoding="async">
+                       loading="eager" fetchpriority="high" decoding="sync">
                 </picture>
                 <span class="blog-item__date">27/07/26</span>
               </div>
@@ -840,11 +861,11 @@
       text.textContent  = item.querySelector('.blog-item__content p')?.textContent.trim() || '';
       meta.textContent  = best.d.toLocaleDateString('en-GB');
 
-      // Preload the new image, then swap it in once it is ready, so there is no blank frame
-      if (newSrc && newSrc !== img.src) {
+      // Only assign src when the URL actually changes, and swap after preloading
+      if (newSrc && img.getAttribute('src') !== newSrc) {
         const pre = new Image();
         pre.onload = () => {
-          img.src = newSrc;
+          if (img.getAttribute('src') !== newSrc) img.src = newSrc;
           img.alt = itemImg.alt || title.textContent;
         };
         pre.src = newSrc;
