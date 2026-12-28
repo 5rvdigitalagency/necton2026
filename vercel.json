@@ -119,7 +119,6 @@
     { "source": "/blog/expert-network-consulting-solutions-for-business", "destination": "/resources/blogs/network-consultancy-services", "permanent": true },
     { "source": "/latest-news/3-networking-trends-for-2022", "destination": "/resources/blogs/cloud-networking-benefits", "permanent": true },
     { "source": "/404", "destination": "/", "permanent": true },
-    { "source": "/resources/blogs/network-cabling-installation-uk-business-guide", "destination": "/resources/blogs/network-cabling-installation", "permanent": true },
     { "source": "/resources/blogs/network-design-and-implementation", "destination": "/resources/blogs/network-design-implementation", "permanent": true },
     { "source": "/resources/blogs/ai-network-management-uk-businesses", "destination": "/resources/blogs/continuous-network-monitoring", "permanent": true },
     { "source": "/resources/blogs/types-of-it-networks", "destination": "/resources/blogs/remote-work-network-security", "permanent": true },

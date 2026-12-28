@@ -330,6 +330,98 @@
       </div>
     </section>
 
+        <!-- HEALTHCARE BANNER — 3-slide with Unsplash backgrounds -->
+    <section class="industry-banner animate-fade-up hc-banner section-shell py-sm-0" aria-labelledby="why-h">
+      <div class="industry-banner__inner ab-inner">
+
+        <div class="hc-banner__bg">
+          <img id="hc-banner-bg-img"
+            src="/images/pages/unique/Next-Generation.avif"
+            alt="A hospital ward with empty beds and curtains, representing next-generation healthcare IT infrastructure transformation across clinical settings."
+            loading="lazy">
+        </div>
+        <div class="hc-banner__overlay"></div>
+
+        <div class="industry-banner__content">
+          <span class="industry-banner__eyebrow">Healthcare Transformation</span>
+          <h2 class="industry-banner__title" id="why-h">Next-Generation Healthcare IT Infrastructure Transformation</h2>
+          <p class="industry-banner__text" id="hc-banner-text">Modern healthcare organisations need infrastructure that supports digital records, advanced diagnostics and secure collaboration. We help integrate cloud-enabled architecture, improve cybersecurity, and strengthen system resilience across clinical and operational teams.</p>
+        </div>
+
+        <div class="hc-banner__dots" role="tablist" aria-label="Healthcare transformation slides">
+          <button type="button" class="hc-banner__dot is-active" role="tab" aria-selected="true"  aria-label="Slide 1"></button>
+          <button type="button" class="hc-banner__dot"           role="tab" aria-selected="false" aria-label="Slide 2"></button>
+          <button type="button" class="hc-banner__dot"           role="tab" aria-selected="false" aria-label="Slide 3"></button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HC BANNER SCRIPT -->
+    <script>
+    (function hcBannerSlides() {
+      'use strict';
+var slides = [
+  {
+    title: 'Next-Generation Healthcare IT Infrastructure Transformation',
+    text: 'Healthcare organisations face security risks, unreliable systems and growing demands for accessible patient data. Secure cloud, network and data systems can improve reliability, enable secure access and support connected healthcare services. Building scalable IT infrastructure with strong cybersecurity, compliance controls and reliable systems helps organisations meet current needs while preparing for future growth.',
+    bg: '/images/pages/unique/Next-Generation.avif',
+    alt: 'A hospital ward with empty beds and curtains, representing next-generation healthcare IT infrastructure transformation across clinical settings'
+  },
+  {
+    title: 'Cybersecurity Risks',
+    text: 'Healthcare organisations are frequent targets for cyberattacks because they hold sensitive patient information. Protecting systems with firewalls, endpoint security, data encryption and multi-factor authentication helps safeguard this information and reduce security risks. Regular cybersecurity training should also be provided so staff can recognise potential threats and follow good security practices.',
+    bg: '/images/pages/Cybersecurity-Risks.avif',
+      alt: 'IT analyst monitoring code and global network maps across several screens in a security operations centre'
+  },
+  {
+    title: 'Ageing IT Systems',
+    text: 'Older hardware and software can reduce performance, increase maintenance costs and create compatibility issues. Replacing outdated equipment and updating systems in a planned and manageable way helps maintain reliable IT infrastructure. A long-term IT strategy should also support future growth while minimising disruption to essential healthcare services.',
+    bg: '/images/pages/unique/Ageing.avif',
+      alt: 'Surgeons operating under blue lighting, highlighting the urgent need to modernise ageing IT systems in healthcare environments'
+  }
+];
+
+
+      var titleEl = document.getElementById('why-h');
+      var textEl  = document.getElementById('hc-banner-text');
+      var bgImg   = document.getElementById('hc-banner-bg-img');
+      var dots    = Array.prototype.slice.call(document.querySelectorAll('.hc-banner__dot'));
+      var banner  = document.querySelector('.hc-banner');
+      if (!titleEl || !textEl || dots.length === 0) return;
+      var current = 0;
+      var timer   = null;
+      function show(index) {
+        if (index === current) return;
+        current = index;
+        banner.classList.add('is-switching');
+        if (bgImg) bgImg.style.opacity = '0';
+        setTimeout(function () {
+          titleEl.textContent = slides[current].title;
+          textEl.textContent  = slides[current].text;
+          if (bgImg) {
+  bgImg.src = slides[current].bg;
+  bgImg.alt = slides[current].alt;
+  bgImg.style.opacity = '1';
+}
+          dots.forEach(function (d, i) {
+            d.classList.toggle('is-active', i === current);
+            d.setAttribute('aria-selected', i === current ? 'true' : 'false');
+          });
+          banner.classList.remove('is-switching');
+        }, 250);
+      }
+      function startAuto() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(function () { show((current + 1) % slides.length); }, 6000);
+      }
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { show(i); startAuto(); });
+      });
+      startAuto();
+    })();
+    </script>
+
 <!-- TAB OVERVIEW -->
 <section class="section-shell svl-overview animate-fade-up" aria-labelledby="intro-h">
   <div class="ab-inner">
@@ -600,97 +692,7 @@
 
     </section>
 
-    <!-- HEALTHCARE BANNER — 3-slide with Unsplash backgrounds -->
-    <section class="industry-banner animate-fade-up hc-banner section-shell py-sm-0" aria-labelledby="why-h">
-      <div class="industry-banner__inner ab-inner">
 
-        <div class="hc-banner__bg">
-          <img id="hc-banner-bg-img"
-            src="/images/pages/unique/Next-Generation.avif"
-            alt="A hospital ward with empty beds and curtains, representing next-generation healthcare IT infrastructure transformation across clinical settings."
-            loading="lazy">
-        </div>
-        <div class="hc-banner__overlay"></div>
-
-        <div class="industry-banner__content">
-          <span class="industry-banner__eyebrow">Healthcare Transformation</span>
-          <h2 class="industry-banner__title" id="why-h">Next-Generation Healthcare IT Infrastructure Transformation</h2>
-          <p class="industry-banner__text" id="hc-banner-text">Modern healthcare organisations need infrastructure that supports digital records, advanced diagnostics and secure collaboration. We help integrate cloud-enabled architecture, improve cybersecurity, and strengthen system resilience across clinical and operational teams.</p>
-        </div>
-
-        <div class="hc-banner__dots" role="tablist" aria-label="Healthcare transformation slides">
-          <button type="button" class="hc-banner__dot is-active" role="tab" aria-selected="true"  aria-label="Slide 1"></button>
-          <button type="button" class="hc-banner__dot"           role="tab" aria-selected="false" aria-label="Slide 2"></button>
-          <button type="button" class="hc-banner__dot"           role="tab" aria-selected="false" aria-label="Slide 3"></button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- HC BANNER SCRIPT -->
-    <script>
-    (function hcBannerSlides() {
-      'use strict';
-var slides = [
-  {
-    title: 'Next-Generation Healthcare IT Infrastructure Transformation',
-    text: 'Healthcare organisations face security risks, unreliable systems and growing demands for accessible patient data. Secure cloud, network and data systems can improve reliability, enable secure access and support connected healthcare services. Building scalable IT infrastructure with strong cybersecurity, compliance controls and reliable systems helps organisations meet current needs while preparing for future growth.',
-    bg: '/images/pages/unique/Next-Generation.avif',
-    alt: 'A hospital ward with empty beds and curtains, representing next-generation healthcare IT infrastructure transformation across clinical settings'
-  },
-  {
-    title: 'Cybersecurity Risks',
-    text: 'Healthcare organisations are frequent targets for cyberattacks because they hold sensitive patient information. Protecting systems with firewalls, endpoint security, data encryption and multi-factor authentication helps safeguard this information and reduce security risks. Regular cybersecurity training should also be provided so staff can recognise potential threats and follow good security practices.',
-    bg: '/images/pages/Cybersecurity-Risks.avif',
-      alt: 'IT analyst monitoring code and global network maps across several screens in a security operations centre'
-  },
-  {
-    title: 'Ageing IT Systems',
-    text: 'Older hardware and software can reduce performance, increase maintenance costs and create compatibility issues. Replacing outdated equipment and updating systems in a planned and manageable way helps maintain reliable IT infrastructure. A long-term IT strategy should also support future growth while minimising disruption to essential healthcare services.',
-    bg: '/images/pages/unique/Ageing.avif',
-      alt: 'Surgeons operating under blue lighting, highlighting the urgent need to modernise ageing IT systems in healthcare environments'
-  }
-];
-
-
-      var titleEl = document.getElementById('why-h');
-      var textEl  = document.getElementById('hc-banner-text');
-      var bgImg   = document.getElementById('hc-banner-bg-img');
-      var dots    = Array.prototype.slice.call(document.querySelectorAll('.hc-banner__dot'));
-      var banner  = document.querySelector('.hc-banner');
-      if (!titleEl || !textEl || dots.length === 0) return;
-      var current = 0;
-      var timer   = null;
-      function show(index) {
-        if (index === current) return;
-        current = index;
-        banner.classList.add('is-switching');
-        if (bgImg) bgImg.style.opacity = '0';
-        setTimeout(function () {
-          titleEl.textContent = slides[current].title;
-          textEl.textContent  = slides[current].text;
-          if (bgImg) {
-  bgImg.src = slides[current].bg;
-  bgImg.alt = slides[current].alt;
-  bgImg.style.opacity = '1';
-}
-          dots.forEach(function (d, i) {
-            d.classList.toggle('is-active', i === current);
-            d.setAttribute('aria-selected', i === current ? 'true' : 'false');
-          });
-          banner.classList.remove('is-switching');
-        }, 250);
-      }
-      function startAuto() {
-        if (timer) clearInterval(timer);
-        timer = setInterval(function () { show((current + 1) % slides.length); }, 6000);
-      }
-      dots.forEach(function (dot, i) {
-        dot.addEventListener('click', function () { show(i); startAuto(); });
-      });
-      startAuto();
-    })();
-    </script>
 
     <!-- TESTIMONIALS -->
     <script>
@@ -905,7 +907,6 @@ var slides = [
   <script src="/js/footer.js"></script>
   <script src="/js/cms.js" defer></script>
   <script src="/js/animations.js" defer></script>
-  <script src="/js/industry-section-order.js" defer></script>
   <script src="/js/global.js" defer></script>
   <script src="/js/accessibility.js" defer></script>
   <script src="/js/search-index.js" defer></script>
