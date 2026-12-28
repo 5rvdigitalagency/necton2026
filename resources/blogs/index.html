@@ -6,24 +6,9 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://network-consultancy.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Resources",
-      "item": "https://network-consultancy.com/resources"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Blogs",
-      "item": "https://network-consultancy.com/resources/blogs"
-    }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://network-consultancy.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://network-consultancy.com/resources" },
+    { "@type": "ListItem", "position": 3, "name": "Blogs", "item": "https://network-consultancy.com/resources/blogs" }
   ]
 }
   </script>
@@ -49,11 +34,12 @@
   <meta name="twitter:description" content="Read practical articles covering network support, cybersecurity, infrastructure, connectivity and emerging technology." />
   <meta name="twitter:image" content="https://network-consultancy.com/images/misc/it-networking.jpg" />
 
-  <!-- Critical CSS: normal blocking stylesheets so styles exist before first paint -->
+  <!-- Open the image host connection early so the featured image starts sooner -->
+  <link rel="preconnect" href="https://csfvjpvkzzehvrgmftlj.supabase.co" crossorigin>
+
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/animations.css">
 
-  <!-- Non-critical: deferred -->
   <link rel="preload" href="/css/accessibility.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
     <link rel="stylesheet" href="/css/accessibility.css">
@@ -149,6 +135,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-height: 320px;
     }
     .blog-featured__eyebrow {
       margin: 0 0 8px;
@@ -161,6 +148,7 @@
     }
     .blog-featured__meta {
       margin: 0;
+      min-height: 16px;
       font-family: 'Google Sans Flex', sans-serif;
       font-size: 13px;
       font-weight: 600;
@@ -170,6 +158,7 @@
     }
     .blog-featured__title {
       margin: 12px 0 10px;
+      min-height: 1.12em;
       font-family: 'Google Sans Flex', sans-serif;
       font-size: 36px;
       font-weight: 700;
@@ -178,6 +167,7 @@
     }
     .blog-featured__text {
       margin: 0;
+      min-height: 3em;
       font-family: 'Google Sans Flex', sans-serif;
       font-size: 16px;
       line-height: 1.6;
@@ -464,6 +454,7 @@
       }
       .blog-featured__content {
         padding: 24px;
+        min-height: 0;
       }
       .blog-featured__title {
         font-size: 30px;
@@ -580,15 +571,15 @@
           <p>Every article is written by experienced consultants and focuses on real-world challenges, proven approaches and best practices that organisations can apply across their IT environments.</p>
         </section>
 
-        <!-- Featured card: filled from the newest item in #blog-list by the script below the results section -->
+        <!-- Featured card: filled by the script below with the newest post by date. Starts empty so no wrong post is shown. -->
         <section class="blog-featured animate-fade-up is-visible" aria-labelledby="featured-article-heading" id="latest-articles">
-          <a class="blog-featured__card" id="latest-post-link" href="#">
+          <a class="blog-featured__card" id="latest-post-card" href="#">
             <div class="blog-featured__media">
               <img id="latest-post-img"
                    alt=""
                    width="1800" height="1200"
                    sizes="(max-width: 1200px) 100vw, 520px"
-                   loading="eager" fetchpriority="high" decoding="async">
+                   loading="eager" decoding="async">
             </div>
             <div class="blog-featured__content">
               <p class="blog-featured__eyebrow">Latest Article</p>
@@ -618,219 +609,141 @@
 
           <p class="blog-results__meta" id="blog-results-meta">Here are your results for blogs showing 1-10 of results</p>
 
-          <div class="blog-list stagger-children" id="blog-list">
-            <article class="blog-item animate-fade-up" data-category="Network Security">
-              <div class="blog-item__media">
-                <picture>
-                  <source srcset="https://csfvjpvkzzehvrgmftlj.supabase.co/storage/v1/object/public/blog-media/cms/blog/1792759566444-network-security-weaknesses.jpg" type="image/jpeg">
-                  <img src="https://csfvjpvkzzehvrgmftlj.supabase.co/storage/v1/object/public/blog-media/cms/blog/1792759566444-network-security-weaknesses.jpg"
-                       alt="A network engineer checks firewall rules, remote access and devices to identify network security risks before an attack."
-                       width="400" height="170"
-                       loading="eager" fetchpriority="high" decoding="async">
-                </picture>
-                <span class="blog-item__date">23/10/26</span>
-              </div>
-              <div class="blog-item__content">
-                <h3>How to Identify Network Security Weaknesses Before Attackers Find Them</h3>
-                <p>Learn how IT consultancy services help UK firms identify network security weaknesses, review access controls and updates, and prioritise fixes.</p>
-                <a class="blog-item__link" href="/resources/blogs/identify-network-security-weaknesses">Read More</a>
-              </div>
-            </article>
-
-            <article class="blog-item animate-fade-up" data-category="Infrastructure">
-              <div class="blog-item__media">
-                <picture>
-                  <source srcset="/images/pages/unique/resources-blog-post-12-resources.webp" type="image/webp">
-                  <img src="/images/pages/unique/resources-blog-post-12-resources.webp"
-                       alt="UK businesses embrace network consulting solutions for growth nationwide with expert network support"
-                       width="400" height="170"
-                       loading="eager" decoding="async">
-                </picture>
-                <span class="blog-item__date">27/07/26</span>
-              </div>
-              <div class="blog-item__content">
-                <h3>How Long Does a Network Audit Take? A Complete Guide to UK Businesses</h3>
-                <p>Discover how long a network audit takes for UK businesses, what influences the timeline, what the process involves, and how expert audits improve security and performance.</p>
-                <a class="blog-item__link" href="/resources/blogs/network-audit-timeline-uk-businesses">Read More</a>
-              </div>
-            </article>
-
-            <article class="blog-item animate-fade-up" data-category="Infrastructure">
-              <div class="blog-item__media">
-                <span class="blog-item__date">17/07/26</span>
-              </div>
-              <div class="blog-item__content">
-                <h3>All you need to know about Network Design &amp; Implementation.</h3>
-                <p>Understand the consultation, design, implementation, testing, documentation, and ongoing support stages behind a successful business network.</p>
-                <a class="blog-item__link" href="/resources/blogs/network-design-implementation">Read More</a>
-              </div>
-            </article>
-
-            <article class="blog-item animate-fade-up" data-category="Infrastructure">
-              <div class="blog-item__media">
-                <span class="blog-item__date">15/07/26</span>
-              </div>
-              <div class="blog-item__content">
-                <h3>A KEY ELEMENTS OF A RESILIENT NETWORK</h3>
-                <p>Resilience can be defined as the ability of an organisation to quickly recover from adversity or setback. In simple words, it is the ability to get back up after disruptions.</p>
-                <a class="blog-item__link" href="/resources/blogs/resilient-network-design">Read More</a>
-              </div>
-            </article>
-
-            <article class="blog-item animate-fade-up" data-category="Infrastructure">
-              <div class="blog-item__media">
-                <span class="blog-item__date">12/07/26</span>
-              </div>
-              <div class="blog-item__content">
-                <h3>Wireless vs Wired Networks</h3>
-                <p>In the age of modern IT, businesses rely heavily on robust networks to thrive. Build types of networks have their advantages and practical trade-offs.</p>
-                <a class="blog-item__link" href="/resources/blogs/wireless-vs-wired-networks">Read More</a>
-              </div>
-            </article>
-
-            <article class="blog-item animate-fade-up" data-category="Network Security">
-              <div class="blog-item__media">
-                <span class="blog-item__date">10/07/26</span>
-              </div>
-              <div class="blog-item__content">
-                <h3>A GUIDE TO WIRELESS SECURITY SOLUTIONS</h3>
-                <p>Wireless internet has grown to be an integral part of our life that it is nearly impossible to function without network access in day-to-day operations.</p>
-                <a class="blog-item__link" href="/resources/blogs/wireless-security-solutions">Read More</a>
-              </div>
-            </article>
-
-            <article class="blog-item animate-fade-up" data-category="Cloud">
-              <div class="blog-item__media">
-                <span class="blog-item__date">24/12/26</span>
-              </div>
-              <div class="blog-item__content">
-                <h3>Why Your Business Needs Cloud Networking - Key Benefits and Implementation Strategies??</h3>
-                <p>In today's rapidly evolving business environment, cloud networking has emerged as a cornerstone for modern operations and scalable digital delivery.</p>
-                <a class="blog-item__link" href="/resources/blogs/cloud-networking-benefits">Read More</a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Pagination -->
+          <!-- Filled by the script below from the API -->
+<div class="blog-list" id="blog-list"></div>
           <div class="blog-pagination" id="blog-pagination">
             <!-- Populated by JS -->
           </div>
         </section>
-
-  <script>
-(function () {
-  const link    = document.getElementById('latest-post-link');
-  const img     = document.getElementById('latest-post-img');
-  const meta    = document.getElementById('latest-post-meta');
-  const title   = document.getElementById('featured-article-heading');
-  const excerpt = document.getElementById('latest-post-excerpt');
-  if (!link || !img || !meta || !title || !excerpt) return;
-
-  // Accepts DD/MM/YY or DD/MM/YYYY
-  const toDate = s => {
-    const m = (s || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
-    if (!m) return null;
-    const y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
-    return new Date(y, +m[2] - 1, +m[1]);
-  };
-
-  // Shows the newest post from the full set, regardless of category.
-  // posts: [{ title, excerpt, date: Date, href, image, imageAlt, category }]
-  function renderLatest(posts) {
-    const valid = (posts || []).filter(p => p && p.date instanceof Date && !isNaN(p.date));
-    if (!valid.length) return;
-
-    const latest = valid.reduce((a, b) => (b.date > a.date ? b : a));
-    const dateText = latest.date.toLocaleDateString('en-GB');
-
-    link.href           = latest.href || '#';
-    title.textContent   = latest.title || '';
-    excerpt.textContent = latest.excerpt || '';
-    meta.textContent    = latest.category ? `${dateText} • ${latest.category}` : dateText;
-
-    if (latest.image && img.getAttribute('src') !== latest.image) {
-      img.src = latest.image;
-    }
-    img.alt = latest.imageAlt || latest.title || '';
-  }
-
-  // blog-cms.js can call this with ALL posts after it loads them
-  window.NCRenderLatest = renderLatest;
-
-  // Initial render from the static list, before the CMS loads
-  function postsFromDom() {
-    const list = document.getElementById('blog-list');
-    if (!list) return [];
-    return Array.from(list.querySelectorAll('.blog-item')).map(item => {
-      const imgEl = item.querySelector('.blog-item__media img');
-      return {
-        title:    item.querySelector('h3')?.textContent.trim(),
-        excerpt:  item.querySelector('.blog-item__content p')?.textContent.trim(),
-        date:     toDate(item.querySelector('.blog-item__date')?.textContent),
-        href:     item.querySelector('.blog-item__link')?.getAttribute('href'),
-        image:    imgEl?.getAttribute('src'),
-        imageAlt: imgEl?.getAttribute('alt'),
-        category: item.dataset.category
-      };
-    });
-  }
-
-  renderLatest(postsFromDom());
-})();
-</script>
       </div>
     </section>
+
+    <script>
+    (function () {
+      // ===== CONFIGURE THESE =====
+      const API_URL = 'https://YOUR-API-URL-HERE/blogs';
+
+      const toPost = raw => ({
+        title:    raw.title,
+        excerpt:  raw.excerpt,
+        date:     raw.published_at,
+        href:     `/resources/blogs/${raw.slug}`,
+        image:    raw.image_url,
+        imageAlt: raw.image_alt,
+        category: raw.category
+      });
+      // ===========================
+
+      const card    = document.getElementById('latest-post-card');
+      const img     = document.getElementById('latest-post-img');
+      const meta    = document.getElementById('latest-post-meta');
+      const title   = document.getElementById('featured-article-heading');
+      const excerpt = document.getElementById('latest-post-excerpt');
+      const list    = document.getElementById('blog-list');
+      const pager   = document.getElementById('blog-pagination');
+
+      if (API_URL.includes('YOUR-API-URL')) {
+        console.warn('Set API_URL in the blog script.');
+        return;
+      }
+
+      const time = v => {
+        const t = new Date(v).getTime();
+        return isNaN(t) ? null : t;
+      };
+
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => (
+        { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+      ));
+
+      const dateText = v => {
+        const d = new Date(v);
+        return isNaN(d) ? '' : d.toLocaleDateString('en-GB');
+      };
+
+      // Newest-first sort, ignoring unreadable dates
+      const sortPosts = posts => posts
+        .filter(p => time(p.date) !== null)
+        .sort((a, b) => time(b.date) - time(a.date));
+
+      function renderFeatured(p) {
+        if (!card) return;
+        const write = () => {
+          card.href           = p.href;
+          title.textContent   = p.title || '';
+          excerpt.textContent = p.excerpt || '';
+          meta.textContent    = p.category ? `${dateText(p.date)} • ${p.category}` : dateText(p.date);
+          img.alt             = p.imageAlt || p.title || '';
+          if (p.image) img.src = p.image;
+        };
+        if (p.image) {
+          const pre = new Image();
+          pre.onload = pre.onerror = write;
+          pre.src = p.image;
+        } else {
+          write();
+        }
+      }
+
+      function renderList(posts) {
+        if (!list) return;
+        list.innerHTML = posts.map(p => `
+          <article class="blog-item animate-fade-up" data-category="${esc(p.category)}">
+            <div class="blog-item__media">
+              ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" width="400" height="170" loading="lazy" decoding="async">` : ''}
+              <span class="blog-item__date">${esc(dateText(p.date))}</span>
+            </div>
+            <div class="blog-item__content">
+              <h3>${esc(p.title)}</h3>
+              <p>${esc(p.excerpt)}</p>
+              <a class="blog-item__link" href="${esc(p.href)}">Read More</a>
+            </div>
+          </article>`).join('');
+        if (pager) pager.innerHTML = '';
+      }
+
+      fetch(API_URL, { headers: { Accept: 'application/json' } })
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          const items = Array.isArray(data) ? data : (data.data || data.posts || data.blogs || []);
+          const posts = sortPosts(items.map(toPost));
+          if (!posts.length) return;
+          renderFeatured(posts[0]);
+          renderList(posts);
+        })
+        .catch(err => console.warn('Blog posts not loaded:', err));
+    })();
+    </script>
 
     <section class="svc-cta-band" aria-label="Need advice section">
       <div class="net-cta-tags" aria-hidden="true">
 
         <div class="net-cta-track net-cta-track-left">
           <div class="net-cta-tag-group">
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
           </div>
           <div class="net-cta-tag-group">
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
           </div>
         </div>
 
         <div class="net-cta-track net-cta-track-right">
           <div class="net-cta-tag-group">
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
           </div>
           <div class="net-cta-tag-group">
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
-            <span>Servers</span>
-            <span>Switches</span>
-            <span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
+            <span>Servers</span><span>Switches</span><span>Wireless</span>
           </div>
         </div>
 

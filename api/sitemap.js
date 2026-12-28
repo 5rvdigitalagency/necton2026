@@ -19,7 +19,10 @@ const EXCLUDED_FILES = new Set([
   'thank-you.html',
   'test.html'
 ]);
-
+// Paths that must never appear in the sitemap.
+const EXCLUDED_PATHS = new Set([
+  '/resources/blogs/network-cabling-installation-uk-business-guide'
+]);
 // Escape XML special characters.
 function escapeXml(value) {
   return String(value).replace(/[<>&'"]/g, character => ({
@@ -293,7 +296,16 @@ export default async function handler(request, response) {
         urlMap.set(finalUrl, { loc: finalUrl, lastmod });
       }
     }
+    // 4b. Remove paths that should never appear in the sitemap.
+    // Runs after the redirect step so it also catches URLs that
+    // were rewritten to a destination.
+    for (const loc of [...urlMap.keys()]) {
+      const pathname = normalisePath(new URL(loc).pathname);
 
+      if (EXCLUDED_PATHS.has(pathname)) {
+        urlMap.delete(loc);
+      }
+    }
     // 5. Sort and prepare XML.
     const pages = [...urlMap.values()]
       .sort((a, b) => a.loc.localeCompare(b.loc));
