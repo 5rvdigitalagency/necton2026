@@ -571,25 +571,24 @@
         </section>
 
         <!-- Featured card: filled by the script below with the newest post by date. Starts empty so no wrong post is shown. -->
-<section class="blog-featured animate-fade-up" aria-labelledby="featured-article-heading"
-         id="latest-articles" hidden>
-  <a class="blog-featured__card" id="latest-post-card" href="#">
-    <div class="blog-featured__media">
-      <img id="latest-post-img"
-           alt=""
-           width="1800" height="1200"
-           sizes="(max-width: 1200px) 100vw, 520px"
-           loading="eager" decoding="async">
-    </div>
-    <div class="blog-featured__content">
-      <p class="blog-featured__eyebrow">Latest Article</p>
-      <p class="blog-featured__meta" id="latest-post-meta"></p>
-      <h2 class="blog-featured__title" id="featured-article-heading"></h2>
-      <p class="blog-featured__text" id="latest-post-excerpt"></p>
-      <span class="blog-featured__cta">Read latest article →</span>
-    </div>
-  </a>
-</section>
+        <section class="blog-featured animate-fade-up is-visible" aria-labelledby="featured-article-heading" id="latest-articles">
+          <a class="blog-featured__card" id="latest-post-card" href="#">
+            <div class="blog-featured__media">
+              <img id="latest-post-img"
+                   alt=""
+                   width="1800" height="1200"
+                   sizes="(max-width: 1200px) 100vw, 520px"
+                   loading="eager" decoding="async">
+            </div>
+            <div class="blog-featured__content">
+              <p class="blog-featured__eyebrow">Latest Article</p>
+              <p class="blog-featured__meta" id="latest-post-meta"></p>
+              <h2 class="blog-featured__title" id="featured-article-heading"></h2>
+              <p class="blog-featured__text" id="latest-post-excerpt"></p>
+              <span class="blog-featured__cta">Read latest article →</span>
+            </div>
+          </a>
+        </section>
 
         <section class="blog-latest animate-fade-up" aria-labelledby="latest-heading">
           <h2 id="latest-heading">Latest Articles</h2>
@@ -618,112 +617,122 @@
       </div>
     </section>
 
-<style>
-  /* Make sure the hidden attribute wins over any display rule */
-  #latest-articles[hidden] { display: none !important; }
-</style>
+    <script>
+    (function () {
+      // ===== CONFIGURE THIS =====
+      // Replace with the exact Request URL from the Network tab's "blogs" row.
+      const API_URL = 'https://network-consultancy.com/api/public/blogs/blogs';
 
-<script>
-(function () {
-  const API_URL = 'https://network-consultancy.com/api/public/blogs/blogs';
+      const toPost = raw => ({
+        title:    raw.title,
+        excerpt:  raw.excerpt,
+        date:     raw.published_at,
+        href:     `/resources/blogs/${raw.slug}`,
+        image:    raw.image_url,
+        imageAlt: raw.image_alt,
+        category: raw.category
+      });
+      // ==========================
 
-  const toPost = raw => ({
-    title:    raw.title,
-    excerpt:  raw.excerpt,
-    date:     raw.published_at,
-    href:     `/resources/blogs/${raw.slug}`,
-    image:    raw.image_url,
-    imageAlt: raw.image_alt,
-    category: raw.category
-  });
+      const card    = document.getElementById('latest-post-card');
+      const img     = document.getElementById('latest-post-img');
+      const meta    = document.getElementById('latest-post-meta');
+      const title   = document.getElementById('featured-article-heading');
+      const excerpt = document.getElementById('latest-post-excerpt');
+      const list    = document.getElementById('blog-list');
+      const pager   = document.getElementById('blog-pagination');
 
-  if (window.__blogRendered) return;
-  window.__blogRendered = true;
+      if (window.__blogRendered) return;
+      window.__blogRendered = true;
 
-  const section = document.getElementById('latest-articles');
-  const card    = document.getElementById('latest-post-card');
-  const img     = document.getElementById('latest-post-img');
-  const meta    = document.getElementById('latest-post-meta');
-  const title   = document.getElementById('featured-article-heading');
-  const excerpt = document.getElementById('latest-post-excerpt');
-  const list    = document.getElementById('blog-list');
-  const pager   = document.getElementById('blog-pagination');
+      if (API_URL.includes('YOUR-API-URL') || API_URL.includes('-HERE')) {
+        console.warn('Set API_URL in the blog script.');
+        return;
+      }
 
-  const parseDate = v => {
-    if (v == null || v === '') return null;
-    const s = String(v).trim();
-    const dmy = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
-    if (dmy) {
-      return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
-    }
-    const t = new Date(s).getTime();
-    return isNaN(t) ? null : t;
-  };
+      // Reads ISO dates ("2026-12-23T10:00:00Z") and day-first dates ("23/12/2026")
+      // the same way on every browser. Returns a timestamp or null.
+      const parseDate = v => {
+        if (v == null || v === '') return null;
+        const s = String(v).trim();
+        const dmy = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+        if (dmy) {
+          return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
+        }
+        const t = new Date(s).getTime();
+        return isNaN(t) ? null : t;
+      };
 
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => (
-    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
-  ));
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => (
+        { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+      ));
 
-  const dateText = v => {
-    const t = parseDate(v);
-    return t === null ? '' : new Date(t).toLocaleDateString('en-GB');
-  };
+      const dateText = v => {
+        const t = parseDate(v);
+        return t === null ? '' : new Date(t).toLocaleDateString('en-GB');
+      };
 
-  const sortPosts = posts => posts.slice().sort((a, b) => {
-    const ta = parseDate(a.date);
-    const tb = parseDate(b.date);
-    if (ta === null && tb === null) return 0;
-    if (ta === null) return 1;
-    if (tb === null) return -1;
-    return tb - ta;
-  });
+      // Newest first. Posts with unreadable dates go to the end, not the top.
+      const sortPosts = posts => posts.slice().sort((a, b) => {
+        const ta = parseDate(a.date);
+        const tb = parseDate(b.date);
+        if (ta === null && tb === null) return 0;
+        if (ta === null) return 1;
+        if (tb === null) return -1;
+        return tb - ta;
+      });
 
-  function renderFeatured(p) {
-    if (!card || !section) return;
-    card.href           = p.href;
-    title.textContent   = p.title || '';
-    excerpt.textContent = p.excerpt || '';
-    meta.textContent    = p.category ? `${dateText(p.date)} • ${p.category}` : dateText(p.date);
-    img.alt             = p.imageAlt || p.title || '';
-    if (p.image) img.src = p.image;
+      function renderFeatured(p) {
+        if (!card) return;
+        card.href           = p.href;
+        title.textContent   = p.title || '';
+        excerpt.textContent = p.excerpt || '';
+        meta.textContent    = p.category ? `${dateText(p.date)} • ${p.category}` : dateText(p.date);
+        img.alt             = p.imageAlt || p.title || '';
+        if (p.image) img.src = p.image;
+      }
 
-    section.classList.add('is-visible'); // in case the animation needs this class
-    section.hidden = false;
-  }
+      function renderList(posts) {
+        if (!list) return;
+        list.innerHTML = posts.map(p => `
+          <article class="blog-item" data-category="${esc(p.category)}">
+            <div class="blog-item__media">
+              ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" width="400" height="170" loading="lazy" decoding="async">` : ''}
+              <span class="blog-item__date">${esc(dateText(p.date))}</span>
+            </div>
+            <div class="blog-item__content">
+              <h3>${esc(p.title)}</h3>
+              <p>${esc(p.excerpt)}</p>
+              <a class="blog-item__link" href="${esc(p.href)}">Read More</a>
+            </div>
+          </article>`).join('');
+        if (pager) pager.innerHTML = '';
+      }
 
-  function renderList(posts) {
-    if (!list) return;
-    list.innerHTML = posts.map(p => `
-      <article class="blog-item" data-category="${esc(p.category)}">
-        <div class="blog-item__media">
-          ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" width="400" height="170" loading="lazy" decoding="async">` : ''}
-          <span class="blog-item__date">${esc(dateText(p.date))}</span>
-        </div>
-        <div class="blog-item__content">
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.excerpt)}</p>
-          <a class="blog-item__link" href="${esc(p.href)}">Read More</a>
-        </div>
-      </article>`).join('');
-    if (pager) pager.innerHTML = '';
-  }
+      fetch(API_URL, { headers: { Accept: 'application/json' } })
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          const items = Array.isArray(data) ? data : (data.data || data.posts || data.blogs || []);
 
-  fetch(API_URL, { headers: { Accept: 'application/json' } })
-    .then(r => {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(data => {
-      const items = Array.isArray(data) ? data : (data.data || data.posts || data.blogs || []);
-      const posts = sortPosts(items.map(toPost));
-      console.log('Blog posts received:', posts.length);
-      if (!posts.length) return; // section stays hidden
-      renderFeatured(posts[0]);
-      renderList(posts);
-    })
-    .catch(err => console.warn('Blog posts not loaded:', err));
-})();
-</script>
+          // Debugging only: shows the raw date and how the browser reads it.
+          // Delete this block once the order is correct.
+          console.table(items.map(i => ({
+            title: i.title,
+            published_at: i.published_at,
+            parsed: parseDate(i.published_at) === null ? 'INVALID' : new Date(parseDate(i.published_at)).toString()
+          })));
+
+          const posts = sortPosts(items.map(toPost));
+          if (!posts.length) return;
+          renderFeatured(posts[0]);
+          renderList(posts);
+        })
+        .catch(err => console.warn('Blog posts not loaded:', err));
+    })();
+    </script>
 
     <section class="svc-cta-band" aria-label="Need advice section">
       <div class="net-cta-tags" aria-hidden="true">
