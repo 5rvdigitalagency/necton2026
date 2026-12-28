@@ -12,10 +12,8 @@
   ]
 }
   </script>
-
   <meta name="google-site-verification" content="UMvzdXxOFVqZL5BV0Z31FdlaoXjKmD450rZ5TB-qWXI" />
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVKBZV7');</script>
-
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/misc/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/misc/favicon-180.png">
@@ -539,6 +537,7 @@
         margin-bottom: 56px;
       }
     }
+    
   </style>
 </head>
 <body>
@@ -620,8 +619,9 @@
 
     <script>
     (function () {
-      // ===== CONFIGURE THESE =====
-      const API_URL = 'https://YOUR-API-URL-HERE/blogs';
+      // ===== CONFIGURE THIS =====
+      // Replace with the exact Request URL from the Network tab's "blogs" row.
+      const API_URL = 'https://network-consultancy.com/api/public/blogs/blogs';
 
       const toPost = raw => ({
         title:    raw.title,
@@ -632,7 +632,7 @@
         imageAlt: raw.image_alt,
         category: raw.category
       });
-      // ===========================
+      // ==========================
 
       const card    = document.getElementById('latest-post-card');
       const img     = document.getElementById('latest-post-img');
@@ -642,13 +642,24 @@
       const list    = document.getElementById('blog-list');
       const pager   = document.getElementById('blog-pagination');
 
-      if (API_URL.includes('YOUR-API-URL')) {
+      if (window.__blogRendered) return;
+      window.__blogRendered = true;
+
+      if (API_URL.includes('YOUR-API-URL') || API_URL.includes('-HERE')) {
         console.warn('Set API_URL in the blog script.');
         return;
       }
 
-      const time = v => {
-        const t = new Date(v).getTime();
+      // Reads ISO dates ("2026-12-23T10:00:00Z") and day-first dates ("23/12/2026")
+      // the same way on every browser. Returns a timestamp or null.
+      const parseDate = v => {
+        if (v == null || v === '') return null;
+        const s = String(v).trim();
+        const dmy = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+        if (dmy) {
+          return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
+        }
+        const t = new Date(s).getTime();
         return isNaN(t) ? null : t;
       };
 
@@ -657,38 +668,34 @@
       ));
 
       const dateText = v => {
-        const d = new Date(v);
-        return isNaN(d) ? '' : d.toLocaleDateString('en-GB');
+        const t = parseDate(v);
+        return t === null ? '' : new Date(t).toLocaleDateString('en-GB');
       };
 
-      // Newest-first sort, ignoring unreadable dates
-      const sortPosts = posts => posts
-        .filter(p => time(p.date) !== null)
-        .sort((a, b) => time(b.date) - time(a.date));
+      // Newest first. Posts with unreadable dates go to the end, not the top.
+      const sortPosts = posts => posts.slice().sort((a, b) => {
+        const ta = parseDate(a.date);
+        const tb = parseDate(b.date);
+        if (ta === null && tb === null) return 0;
+        if (ta === null) return 1;
+        if (tb === null) return -1;
+        return tb - ta;
+      });
 
       function renderFeatured(p) {
         if (!card) return;
-        const write = () => {
-          card.href           = p.href;
-          title.textContent   = p.title || '';
-          excerpt.textContent = p.excerpt || '';
-          meta.textContent    = p.category ? `${dateText(p.date)} • ${p.category}` : dateText(p.date);
-          img.alt             = p.imageAlt || p.title || '';
-          if (p.image) img.src = p.image;
-        };
-        if (p.image) {
-          const pre = new Image();
-          pre.onload = pre.onerror = write;
-          pre.src = p.image;
-        } else {
-          write();
-        }
+        card.href           = p.href;
+        title.textContent   = p.title || '';
+        excerpt.textContent = p.excerpt || '';
+        meta.textContent    = p.category ? `${dateText(p.date)} • ${p.category}` : dateText(p.date);
+        img.alt             = p.imageAlt || p.title || '';
+        if (p.image) img.src = p.image;
       }
 
       function renderList(posts) {
         if (!list) return;
         list.innerHTML = posts.map(p => `
-          <article class="blog-item animate-fade-up" data-category="${esc(p.category)}">
+          <article class="blog-item" data-category="${esc(p.category)}">
             <div class="blog-item__media">
               ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" width="400" height="170" loading="lazy" decoding="async">` : ''}
               <span class="blog-item__date">${esc(dateText(p.date))}</span>
@@ -709,6 +716,15 @@
         })
         .then(data => {
           const items = Array.isArray(data) ? data : (data.data || data.posts || data.blogs || []);
+
+          // Debugging only: shows the raw date and how the browser reads it.
+          // Delete this block once the order is correct.
+          console.table(items.map(i => ({
+            title: i.title,
+            published_at: i.published_at,
+            parsed: parseDate(i.published_at) === null ? 'INVALID' : new Date(parseDate(i.published_at)).toString()
+          })));
+
           const posts = sortPosts(items.map(toPost));
           if (!posts.length) return;
           renderFeatured(posts[0]);
