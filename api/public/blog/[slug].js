@@ -94,7 +94,7 @@ ${previewBanner}
       <aside class="blog-side" aria-label="Sidebar">
         <div class="blog-side__card">
           <h3>Latest Blog</h3>
-          <a class="blog-side__more" href="/resources/blogs/">See More</a>
+          <a class="blog-side__more" href="/resources/blogs">See More</a>
         </div>
         <div class="blog-side__categories">
           <h3>Blog Category</h3>
